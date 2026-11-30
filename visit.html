@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <script>document.documentElement.classList.add('js')</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Visitanos &amp; Cosechá Vos Mismo &mdash; Vivero Propio</title>
+  <meta name="description" content="Planificá tu visita a Vivero Propio: guía de cosecha y precios por kg, mapa ilustrado del predio, horarios, cómo llegar, accesibilidad, política sobre mascotas y preguntas frecuentes.">
+  <meta name="theme-color" content="#1f4a33">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="logo" viewBox="0 0 48 48">
+      <clipPath id="logo-clip"><circle cx="24" cy="24" r="23"/></clipPath>
+      <g clip-path="url(#logo-clip)">
+        <rect width="48" height="48" style="fill:var(--green-800)"/>
+        <circle cx="24" cy="27" r="9.5" style="fill:var(--straw)"/>
+        <rect y="27" width="48" height="21" style="fill:var(--soil)"/>
+        <path d="M24 27 1 48M24 27 12 48M24 27v21M24 27l12 21M24 27l23 21" style="fill:none;stroke:var(--straw);stroke-width:1.8;opacity:.6"/>
+      </g>
+      <circle cx="24" cy="24" r="22.2" style="fill:none;stroke:var(--straw);stroke-width:1.4;opacity:.5"/>
+    </symbol>
+    <symbol id="i-root" viewBox="0 0 24 24"><path d="M16.2 7.8c-3.4-1.6-7.3.9-9.2 4.9L3.6 20.4l7.7-3.4c4-1.9 6.5-5.8 4.9-9.2z"/><path d="M8.3 13.4l1.9 1.9M11 10.6l1.6 1.6"/><path d="M16.2 7.8 20 4M16.2 7.8 15.3 3M16.2 7.8 21 8.7"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19C5 10 11 4 20 4c0 9-6 15-15 15z"/><path d="M5 19 14.5 9.5M10 14.2H7M13 11.2V8.4"/></symbol>
+    <symbol id="i-apple" viewBox="0 0 24 24"><path d="M12 7.2c-1.6-1-5-1.4-6.4 1.5-1.5 3-.6 8.3 2.4 10.8 1.5 1.2 2.8.8 4 .3 1.2.5 2.5.9 4-.3 3-2.5 3.9-7.8 2.4-10.8-1.4-2.9-4.8-2.5-6.4-1.5z"/><path d="M12 7.2c0-2 .5-3.4 1.8-4.4"/><path d="M12.8 5c1.4-1.7 3.4-2 4.9-1.6-.5 1.8-2.4 2.6-4.9 1.6z"/></symbol>
+    <symbol id="i-berry" viewBox="0 0 24 24"><path d="M12 7.5c-4 0-7 1.9-7 4.8 0 4 4 7.9 7 8.9 3-1 7-4.9 7-8.9 0-2.9-3-4.8-7-4.8z"/><path d="M8.6 4.5 12 7.5l3.4-3M12 7.5V3"/><path d="M9.2 11.5h.01M14.8 11.5h.01M12 14.2h.01M9.8 16.8h.01M14.2 16.8h.01"/></symbol>
+    <symbol id="i-squash" viewBox="0 0 24 24"><path d="M12 7.5c-5 0-8.2 2.5-8.2 6.4S7 20.4 12 20.4s8.2-2.6 8.2-6.5S17 7.5 12 7.5z"/><path d="M12 7.5c-2.2 2.1-2.6 10.7 0 12.9M12 7.5c2.2 2.1 2.6 10.7 0 12.9"/><path d="M12 7.5c0-2 1-3.5 2.6-4.1"/></symbol>
+    <symbol id="i-pod" viewBox="0 0 24 24"><path d="M4 19C6 10.5 12 5 20 4c0 7.4-5.2 13.3-16 15z"/><circle cx="9.2" cy="14.3" r="1.5"/><circle cx="12.6" cy="11.2" r="1.5"/><circle cx="16" cy="8.2" r="1.5"/></symbol>
+    <symbol id="i-allium" viewBox="0 0 24 24"><path d="M12 3.5c-1 3.2-7 6.2-7 11.2 0 3.3 3.1 5.3 7 5.3s7-2 7-5.3c0-5-6-8-7-11.2z"/><path d="M12 20v1.6M9.8 20.2l-.6 1.4M14.2 20.2l.6 1.4M12 8v6"/></symbol>
+    <symbol id="i-corn" viewBox="0 0 24 24"><path d="M12 3c-2.8 0-4 4-4 8.2S9.2 19.6 12 21c2.8-1.4 4-5.6 4-9.8S14.8 3 12 3z"/><path d="M8.3 8.5h7.4M8 12.2h8M8.6 16h6.8M12 3.5V20.5"/><path d="M8 12c-2.8 1-3.8 4-3 8.4M16 12c2.8 1 3.8 4 3 8.4"/></symbol>
+    <symbol id="i-tomato" viewBox="0 0 24 24"><circle cx="12" cy="13.6" r="7"/><path d="M8.6 7.2 12 8.8l3.4-1.6M12 8.8V4.2"/></symbol>
+    <symbol id="i-stalk" viewBox="0 0 24 24"><path d="M8 21V9.5M12 21V5.5M16 21V10.5"/><path d="M8 9.5 6.6 7.4M8 9.5l1.4-2.1M12 5.5l-1.4-2.1M12 5.5l1.4-2.1M16 10.5l-1.4-2.1M16 10.5l1.4-2.1"/></symbol>
+    <symbol id="i-sprout" viewBox="0 0 24 24"><path d="M12 21v-9"/><path d="M12 12C12 8 9 6 4.8 6c0 4 3 6 7.2 6z"/><path d="M12 10.2c0-3.6 2.6-6.2 7.2-6.2 0 4-3 6.2-7.2 6.2z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.2V12l3.2 2"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M21 16.4v2.7a1.8 1.8 0 0 1-2 1.8 17.8 17.8 0 0 1-7.8-2.8 17.5 17.5 0 0 1-5.4-5.4A17.8 17.8 0 0 1 3 4.9 1.8 1.8 0 0 1 4.8 3h2.7a1.8 1.8 0 0 1 1.8 1.5c.1.9.3 1.7.6 2.5a1.8 1.8 0 0 1-.4 1.9L8.3 10.1a14.4 14.4 0 0 0 5.4 5.4l1.2-1.2a1.8 1.8 0 0 1 1.9-.4c.8.3 1.6.5 2.5.6a1.8 1.8 0 0 1 1.7 1.9z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></symbol>
+    <symbol id="i-basket" viewBox="0 0 24 24"><path d="M3 10h18l-1.6 8.4A2 2 0 0 1 17.4 20H6.6a2 2 0 0 1-2-1.6L3 10z"/><path d="M8 10l3-6M16 10l-3-6M9 14v3M12 14v3M15 14v3"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-chev-l" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+    <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6.5h11v9.5H3zM14 9.5h3.8l3.2 3.2V16h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></symbol>
+    <symbol id="i-barn" viewBox="0 0 24 24"><path d="M3.5 10.5 12 4l8.5 6.5V20h-17z"/><path d="M9 20v-6h6v6M9 14l6 6M15 14l-6 6M10.5 9h3"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-dog" viewBox="0 0 24 24"><path d="M8 5.5 4.8 4 3.6 9.3l2.2 1.8V15a6.2 6.2 0 0 0 12.4 0v-3.9l2.2-1.8L19.2 4 16 5.5"/><path d="M8 5.5A8.5 8.5 0 0 1 12 4.6c1.4 0 2.7.3 4 .9"/><path d="M10 11.2h.01M14 11.2h.01M10.8 15h2.4L12 16.4z"/></symbol>
+    <symbol id="i-access" viewBox="0 0 24 24"><circle cx="11" cy="4.5" r="1.8"/><path d="M11 7.5V13h5l2.2 5"/><path d="M11 10h4.5"/><path d="M8 11.2a5.2 5.2 0 1 0 7.4 6.6"/></symbol>
+    <symbol id="i-car" viewBox="0 0 24 24"><path d="M4 16v-4.2L6.3 7h11.4l2.3 4.8V16H4z"/><path d="M4 12h16"/><circle cx="7.6" cy="16.4" r="1.8"/><circle cx="16.4" cy="16.4" r="1.8"/></symbol>
+    <symbol id="i-bus" viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="14" rx="2.2"/><path d="M5 10.5h14M8 17.5V20M16 17.5V20"/><path d="M8.5 14h.01M15.5 14h.01"/></symbol>
+    <symbol id="i-bike" viewBox="0 0 24 24"><circle cx="6" cy="16" r="3.6"/><circle cx="18" cy="16" r="3.6"/><path d="M6 16l3.6-6.8h6.2L18 16M9.6 9.2 8.4 6.5H6.6M12 16l3.8-6.8M14.4 6.5h2.2"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
+    <symbol id="i-egg" viewBox="0 0 24 24"><path d="M12 3c-3.5 0-6.5 6-6.5 10.5a6.5 6.5 0 0 0 13 0C18.5 9 15.5 3 12 3z"/></symbol>
+    <symbol id="i-jar" viewBox="0 0 24 24"><path d="M7.2 3.8h9.6v3H7.2z"/><path d="M6.6 6.8h10.8l.6 2.2v9.5a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V9z"/><path d="M8.6 11.5h6.8v4.2H8.6z"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 11v5.2M12 7.8h.01"/></symbol>
+    <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z"/><path d="M14.5 7.5v2M14.5 11v2M14.5 14.5v2"/></symbol>
+    <symbol id="i-tractor" viewBox="0 0 24 24"><circle cx="7" cy="16" r="4"/><circle cx="18.2" cy="17.6" r="2.4"/><path d="M5 12V6h6.5l1.8 6H19v3.6"/><path d="M11.5 6v6H5M3 6h10"/></symbol>
+    <symbol id="i-parking" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M10 16.5v-9h3.2a2.7 2.7 0 0 1 0 5.4H10"/></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/></symbol>
+    <symbol id="i-fb" viewBox="0 0 24 24"><path d="M14 21v-7h2.6l.4-3H14V9.4c0-.9.3-1.5 1.6-1.5H17V5.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9V11H8.4v3H11v7"/></symbol>
+    <symbol id="i-yt" viewBox="0 0 24 24"><rect x="2.8" y="5.5" width="18.4" height="13" rx="4"/><path d="M10.2 9.2v5.6l4.8-2.8z"/></symbol>
+  </svg>
+  <a class="skip-link" href="#main">Saltar al contenido principal</a>
+
+  <!-- ============================ BARRA SUPERIOR ============================ -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <p class="topbar-status" data-open-status>
+        <span class="status-dot" aria-hidden="true"></span>
+        <span class="status-text">Tienda abierta de martes a domingo</span>
+      </p>
+      <p class="topbar-note">
+        <svg class="ico" aria-hidden="true"><use href="#i-sprout"/></svg>
+        Cosechá vos mismo: todos los días de 9 a 17 hs (último ingreso 16 hs)
+      </p>
+      <a class="topbar-phone" href="tel:+541145550180">
+        <svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>(011) 4555-0180
+      </a>
+    </div>
+  </div>
+
+  <!-- ============================ ENCABEZADO ============================ -->
+  <header class="site-header" data-sticky-header>
+    <nav class="navbar navbar-expand-lg" aria-label="Navegación principal">
+      <div class="container">
+        <a class="brand" href="index.html" aria-label="Vivero Propio, inicio">
+          <svg class="brand-mark" aria-hidden="true"><use href="#logo"/></svg>
+          <span class="brand-text">
+            <span class="brand-name">Vivero Propio</span>
+            <span class="brand-sub">Tienda de campo &middot; Cajas de verduras &middot; Cosechá vos mismo</span>
+          </span>
+        </a>
+
+        <div class="header-actions">
+          <a class="cart-btn" href="shop.html#basket" data-cart-link aria-label="Carrito, 0 productos">
+            <svg class="ico" aria-hidden="true"><use href="#i-basket"/></svg><span class="cart-count is-empty" data-cart-count>0</span>
+          </a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#main-nav" aria-controls="main-nav" aria-expanded="false" aria-label="Abrir menú">
+            <span class="toggler-bar"></span>
+            <span class="toggler-bar"></span>
+            <span class="toggler-bar"></span>
+          </button>
+        </div>
+
+        <div class="collapse navbar-collapse" id="main-nav">
+          <ul class="navbar-nav">
+            <li class="nav-item"><a class="nav-link" href="index.html#season" data-spy="season">De estación</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html#boxes" data-spy="boxes">Cajas de verduras</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html#pyo" data-spy="pyo">Cosechá vos mismo</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html#events" data-spy="events">Eventos</a></li>
+            <li class="nav-item"><a class="nav-link" href="shop.html">Tienda</a></li>
+            <li class="nav-item"><a class="nav-link active" href="visit.html" aria-current="page">Visitanos</a></li>
+          </ul>
+          <a class="btn btn-straw nav-cta" href="index.html#boxes">Pedí tu caja</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- ============================ HERO DE PÁGINA ============================ -->
+    <section class="page-hero" aria-labelledby="visit-title">
+      <div class="container">
+        <div class="row g-4 g-lg-5 align-items-center">
+          <div class="col-lg-6">
+            <p class="eyebrow"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>Planificá tu visita</p>
+            <h1 id="visit-title">Vení a cosechar vos mismo en <span class="hand-underline">Vivero Propio<svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 15C58 8 136 5 198 8c40 2 72 4 98 1"/><path d="M42 20c64-5 150-6 226-3"/></svg></span></h1>
+            <p class="page-hero-lead">Todo lo que necesitás saber para pasar un día en el campo: cómo funciona la cosecha propia, precios por kilo, mapa de las parcelas, horarios de apertura, cómo llegar y por dónde podés pasear con tu perro.</p>
+            <ul class="hero-chips">
+              <li class="status-chip" data-open-status><span class="status-dot" aria-hidden="true"></span><span class="status-text">Tienda abierta de martes a domingo</span></li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-parking"/></svg>Estacionamiento gratuito</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-dog"/></svg>Mascotas con correa bienvenidas</li>
+            </ul>
+          </div>
+          <div class="col-lg-6">
+            <div class="page-hero-media">
+              <img src="img/visit-hero.jpg" alt="Tranquera de madera y sendero que conduce a través de campos abiertos" width="960" height="720" fetchpriority="high">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="quick-nav" aria-label="En esta página">
+      <div class="container">
+        <ul>
+          <li><a href="#pyo">Guía de cosecha</a></li>
+          <li><a href="#prices">Precios</a></li>
+          <li><a href="#map">Mapa del predio</a></li>
+          <li><a href="#hours">Horarios</a></li>
+          <li><a href="#directions">Cómo llegar</a></li>
+          <li><a href="#access">Accesibilidad</a></li>
+          <li><a href="#dogs">Mascotas</a></li>
+          <li><a href="#faq">Preguntas frecuentes</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- ============================ GUÍA DE COSECHA ============================ -->
+    <section class="section guide" id="pyo" aria-labelledby="pyo-title">
+      <div class="container">
+        <div class="row g-4 align-items-end section-head">
+          <div class="col-lg-7">
+            <p class="eyebrow"><svg class="ico" aria-hidden="true"><use href="#i-berry"/></svg>Cosechá vos mismo</p>
+            <h2 class="section-title" id="pyo-title">Cómo funciona la cosecha en el vivero</h2>
+          </div>
+          <div class="col-lg-5">
+            <p class="section-lead">Las parcelas están abiertas todos los días de 9 a 17 hs entre junio y octubre, con último ingreso a las 16 hs. Sin costo de entrada ni necesidad de reserva: solo pagás lo que cosechás.</p>
+          </div>
+        </div>
+
+        <ol class="guide-steps">
+          <li>
+            <span class="step-num" aria-hidden="true">1</span>
+            <h3>Consultá la pizarra</h3>
+            <p>Publicamos qué está listo a las 8 hs en la <a href="index.html#pyo">pizarra de cosecha online</a> y en el cartel del acceso.</p>
+          </li>
+          <li>
+            <span class="step-num" aria-hidden="true">2</span>
+            <h3>Comenzá por el puesto</h3>
+            <p>Retirá canastas o recipientes en el puesto de cosecha, o pesamos tus propios envases vacíos.</p>
+          </li>
+          <li>
+            <span class="step-num" aria-hidden="true">3</span>
+            <h3>Cosechá en las hileras señalizadas</h3>
+            <p>Banderines amarillos indican las filas listas para cosechar hoy. Cosechá con cuidado y dejá madurar las demás.</p>
+          </li>
+          <li>
+            <span class="step-num" aria-hidden="true">4</span>
+            <h3>Pesá y aboná</h3>
+            <p>Traé todo al puesto para el pesaje final. Aceptamos tarjetas y efectivo, y hay canillas para lavarse las manos.</p>
+          </li>
+        </ol>
+
+        <div class="row g-4" id="prices">
+          <div class="col-lg-5">
+            <div class="info-card info-card-flex">
+              <h3><svg class="ico" aria-hidden="true"><use href="#i-basket"/></svg>Qué conviene traer</h3>
+              <ul class="check-list" data-checklist aria-label="Lista de equipamiento, las marcas se guardan en este dispositivo">
+                <li><label><input type="checkbox" value="boots"><span class="check-box" aria-hidden="true"><svg class="ico"><use href="#i-check"/></svg></span><span class="check-text">Calzado cómodo o botas<small>Los senderos de tierra pueden tener barro tras las lluvias</small></span></label></li>
+                <li><label><input type="checkbox" value="hat"><span class="check-box" aria-hidden="true"><svg class="ico"><use href="#i-check"/></svg></span><span class="check-text">Gorra para el sol y botella de agua<small>Hay poca sombra directa en los sectores de huerta</small></span></label></li>
+                <li><label><input type="checkbox" value="boxes"><span class="check-box" aria-hidden="true"><svg class="ico"><use href="#i-check"/></svg></span><span class="check-text">Tus propios recipientes o canastas<small>O adquirí canastitas en el puesto por $200 c/u</small></span></label></li>
+                <li><label><input type="checkbox" value="cool"><span class="check-box" aria-hidden="true"><svg class="ico"><use href="#i-check"/></svg></span><span class="check-text">Conservadora o bolsa térmica para el auto<small>Los frutos rojos se conservan mejor lejos del sol</small></span></label></li>
+                <li><label><input type="checkbox" value="pay"><span class="check-box" aria-hidden="true"><svg class="ico"><use href="#i-check"/></svg></span><span class="check-text">Tarjeta o efectivo<small>Aceptamos débito, crédito y cobro sin contacto</small></span></label></li>
+                <li><label><input type="checkbox" value="wipes"><span class="check-box" aria-hidden="true"><svg class="ico"><use href="#i-check"/></svg></span><span class="check-text">Toallitas húmedas para los chicos<small>La canilla de agua está en el puesto principal</small></span></label></li>
+              </ul>
+              <p class="card-note">Tildá los elementos mientras preparás la mochila. Tus marcas quedan guardadas en este dispositivo.</p>
+              <figure class="bring-photo"><img src="img/pyo-rows.jpg" alt="Largas filas de plantas de frutillas extendiéndose por el campo" width="720" height="480" loading="lazy" decoding="async"></figure>
+            </div>
+          </div>
+          <div class="col-lg-7">
+            <div class="info-card">
+              <h3><svg class="ico" aria-hidden="true"><use href="#i-ticket"/></svg>Precios de cosecha</h3>
+              <table class="price-table">
+                <caption class="visually-hidden">Precios por kilo y temporada de cosecha propia</caption>
+                <thead>
+                  <tr><th scope="col">Cultivo</th><th scope="col">Temporada</th><th scope="col">Precio</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">Frutillas</th><td>Junio a Septiembre</td><td>$5.200/kg</td></tr>
+                  <tr><th scope="row">Frambuesas</th><td>Julio a Octubre</td><td>$8.400/kg</td></tr>
+                  <tr><th scope="row">Grosellas</th><td>Junio a Julio</td><td>$4.800/kg</td></tr>
+                  <tr><th scope="row">Grosellas negras (Cassis)</th><td>Julio a Agosto</td><td>$5.600/kg</td></tr>
+                  <tr><th scope="row">Moras</th><td>Agosto a Septiembre</td><td>$6.000/kg</td></tr>
+                  <tr><th scope="row">Ciruelas</th><td>Agosto a Septiembre</td><td>$3.600/kg</td></tr>
+                  <tr><th scope="row">Manzanas y peras</th><td>Agosto a Octubre</td><td>$2.800/kg</td></tr>
+                  <tr><th scope="row">Habas y arvejas</th><td>Junio a Agosto</td><td>$4.000/kg</td></tr>
+                  <tr><th scope="row">Choclos dulces</th><td>Agosto a Octubre</td><td>$700 c/u</td></tr>
+                  <tr><th scope="row">Calabazas y zapallos</th><td>Octubre</td><td>desde $3.000 c/u</td></tr>
+                </tbody>
+              </table>
+
+              <form class="estimator" data-estimator>
+                <h4>¿Cuánto va a costar?</h4>
+                <div class="row g-3 align-items-end">
+                  <div class="col-sm-6">
+                    <label class="form-label" for="est-crop">Cultivo</label>
+                    <select class="form-select" id="est-crop">
+                      <option data-price="5200" data-unit="kg" data-note="Una canastita rinde aprox. 500 g de frutillas.">Frutillas</option>
+                      <option data-price="8400" data-unit="kg" data-note="Cosechá en bandejas bajas; las frambuesas son muy delicadas.">Frambuesas</option>
+                      <option data-price="6000" data-unit="kg" data-note="Plantas sin espinas a lo largo del sendero de los cercos.">Moras</option>
+                      <option data-price="3600" data-unit="kg" data-note="Aprox. 12 ciruelas por kilo.">Ciruelas</option>
+                      <option data-price="2800" data-unit="kg" data-note="Aprox. 6 manzanas medianas por kilo.">Manzanas y peras</option>
+                      <option data-price="700" data-unit="each" data-note="La mayoría de las familias lleva entre 6 y 10 choclos.">Choclos dulces</option>
+                    </select>
+                  </div>
+                  <div class="col-sm-6">
+                    <label class="form-label" for="est-kg">Cuánto cosechar</label>
+                    <input type="range" id="est-kg" min="0.5" max="10" step="0.5" value="2">
+                  </div>
+                </div>
+                <div class="est-row">
+                  <span class="est-kg" data-kg-out>2 kg</span>
+                  <output class="est-total" for="est-crop est-kg" data-estimate>$10.400</output>
+                </div>
+                <p class="est-note" data-estimate-note>Una canastita rinde aprox. 500 g de frutillas.</p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ MAPA DEL PREDIO ============================ -->
+    <section class="section map-section" id="map" aria-labelledby="map-heading">
+      <div class="container">
+        <div class="row g-4 align-items-end section-head">
+          <div class="col-lg-7">
+            <p class="eyebrow"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>Mapa del vivero</p>
+            <h2 class="section-title" id="map-heading">Encontrá tu camino por el predio</h2>
+          </div>
+          <div class="col-lg-5">
+            <p class="section-lead">Todo se encuentra a menos de diez minutos a pie desde el patio central. Elegí un sector para conocer sus detalles.</p>
+          </div>
+        </div>
+
+        <div class="map-wrap" data-farm-map>
+          <div class="map-frame">
+            <svg class="farm-map" viewBox="0 0 800 560" role="img" aria-labelledby="map-title map-desc">
+              <title id="map-title">Mapa ilustrado de Vivero Propio</title>
+              <desc id="map-desc">El camino rural bordea la parte inferior con el acceso al vivero. El estacionamiento, la tienda de campo y el puesto de cosecha rodean el patio central. Las parcelas de frutas están en el centro, el monte frutal, sector de calabazas y pradera de picnic a la derecha, y las pasturas de gallinas, laguna de patos y sendero perimetral a la izquierda y arriba.</desc>
+              <defs>
+                <pattern id="p-straw" width="16" height="14" patternUnits="userSpaceOnUse">
+                  <rect width="16" height="14" fill="#a9c47f"/><path d="M0 7h16" stroke="#8aad62" stroke-width="5"/><circle cx="4" cy="7" r="2" fill="#c4533a"/><circle cx="12" cy="7" r="1.6" fill="#d9604a"/>
+                </pattern>
+                <pattern id="p-cane" width="12" height="12" patternUnits="userSpaceOnUse">
+                  <rect width="12" height="12" fill="#b9cf8e"/><path d="M6 0v12" stroke="#5f8a47" stroke-width="3"/><circle cx="6" cy="4" r="1.3" fill="#b83a4b"/>
+                </pattern>
+                <pattern id="p-corn" width="12" height="12" patternUnits="userSpaceOnUse">
+                  <rect width="12" height="12" fill="#cfd58a"/><path d="M0 6h12" stroke="#a9b457" stroke-width="3"/><circle cx="3" cy="6" r="2.2" fill="#e8c15a"/>
+                </pattern>
+                <pattern id="p-pumpkin" width="20" height="18" patternUnits="userSpaceOnUse">
+                  <rect width="20" height="18" fill="#c9c48a"/><path d="M0 9c5-3 15 3 20 0" stroke="#92a25a" stroke-width="1.5" fill="none"/><circle cx="6" cy="9" r="3.4" fill="#d98a3d"/><circle cx="15" cy="4" r="2.4" fill="#e39a4a"/>
+                </pattern>
+                <pattern id="p-beds" width="22" height="16" patternUnits="userSpaceOnUse">
+                  <rect width="22" height="16" fill="#dccfa9"/><rect x="2" y="3" width="18" height="10" rx="2" fill="#8b5e3c"/><path d="M5 8h12" stroke="#8fb567" stroke-width="3" stroke-linecap="round"/>
+                </pattern>
+                <pattern id="p-grass" width="24" height="24" patternUnits="userSpaceOnUse">
+                  <rect width="24" height="24" fill="#d9e3bd"/><path d="M4 8l2-4 2 4M16 20l2-4 2 4" stroke="#b7c98f" stroke-width="1.2" fill="none"/>
+                </pattern>
+              </defs>
+
+              <!-- ground -->
+              <rect width="800" height="560" rx="18" fill="url(#p-grass)"/>
+              <!-- the brook -->
+              <path d="M0 196c40-6 60-30 92-44 34-16 70-4 96-28 22-20 20-60 40-82 14-16 30-26 44-42" fill="none" stroke="#9cc3cf" stroke-width="12" stroke-linecap="round"/>
+              <path d="M0 196c40-6 60-30 92-44 34-16 70-4 96-28 22-20 20-60 40-82 14-16 30-26 44-42" fill="none" stroke="#c4dde3" stroke-width="4" stroke-linecap="round" stroke-dasharray="10 14"/>
+              <!-- hedges -->
+              <path d="M178 170c70-8 150 4 220-4M400 170v140M180 312c80 6 150-6 220 2M572 50v440M178 40v440" fill="none" stroke="#6f9a55" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 9" opacity=".8"/>
+
+              <!-- Camino Rural -->
+              <path d="M0 508c160-10 320 6 480-2s240-10 320-4v58H0z" fill="#e8dcbf"/>
+              <path d="M10 530c150-8 310 6 470-2s230-10 310-4" fill="none" stroke="#fffbf2" stroke-width="2.5" stroke-dasharray="14 12"/>
+              <text class="map-label-sm" x="640" y="546">Camino Rural</text>
+              <!-- farm track -->
+              <path d="M200 512c-6-30 8-60 24-86 10-16 30-26 58-30" fill="none" stroke="#d9c49c" stroke-width="18" stroke-linecap="round"/>
+              <path d="M330 420c60 0 100-6 140 2" fill="none" stroke="#d9c49c" stroke-width="10" stroke-linecap="round"/>
+
+              <!-- 13 Huerta agroecológica -->
+              <g data-area="garden">
+                <path class="area-shape" d="M196 58c62-8 128-6 190-2l-2 98c-60 4-124 6-186 2z" fill="url(#p-beds)"/>
+                <rect x="206" y="66" width="60" height="30" rx="14" fill="#f1ede1" stroke="#c9bfa4" stroke-width="2"/>
+                <rect x="206" y="104" width="60" height="30" rx="14" fill="#f1ede1" stroke="#c9bfa4" stroke-width="2"/>
+                <text class="map-label" x="286" y="92">Huerta</text><text class="map-label" x="286" y="110">agroecológica</text>
+                <g transform="translate(372 72)"><circle class="pin-bg" r="13"/><text class="pin-num" text-anchor="middle" dy="4.5">13</text></g>
+              </g>
+
+              <!-- 4 Frutillas -->
+              <g data-area="strawberries">
+                <path class="area-shape" d="M196 186c64-6 130-6 190-2l-2 110c-60 6-124 6-190 2z" fill="url(#p-straw)"/>
+                <text class="map-label" x="226" y="246">Frutillas</text>
+                <g transform="translate(212 204)"><circle class="pin-bg" r="13"/><text class="pin-num" text-anchor="middle" dy="4.5">4</text></g>
+              </g>
+
+              <!-- 5 Frambuesas -->
+              <g data-area="raspberries">
+                <path class="area-shape" d="M414 186c48-4 96-6 144 0l-2 112c-48 4-96 4-142 0z" fill="url(#p-cane)"/>
+                <text class="map-label" x="438" y="248">Frambuesas</text>
+                <g transform="translate(430 204)"><circle class="pin-bg" r="13"/><text class="pin-num" text-anchor="middle" dy="4.5">5</text></g>
+              </g>
+
+              <!-- 6 Choclos y girasoles -->
+              <g data-area="corn">
+                <path class="area-shape" d="M414 326c48-4 96-4 144 0l-2 146c-48 4-96 4-142 0z" fill="url(#p-corn)"/>
+                <text class="map-label" x="432" y="392">Choclos y</text><text class="map-label" x="432" y="410">girasoles</text>
+                <g transform="translate(430 344)"><circle class="pin-bg" r="13"/><text class="pin-num" text-anchor="middle" dy="4.5">6</text></g>
+              </g>
+
+              <!-- 8 Monte frutal -->
+              <g data-area="orchard">
+                <path class="area-shape" d="M592 58c58-6 118-6 178 0l-2 176c-58 6-118 6-176 0z" fill="#cfdca8"/>
+                <g fill="#6f9a55" stroke="#557d3f" stroke-width="2">
+                  <circle cx="614" cy="84" r="11"/><circle cx="650" cy="80" r="12"/><circle cx="688" cy="86" r="11"/><circle cx="726" cy="82" r="12"/><circle cx="752" cy="92" r="9"/>
+                  <circle cx="620" cy="126" r="12"/><circle cx="660" cy="122" r="11"/><circle cx="700" cy="128" r="12"/><circle cx="740" cy="124" r="11"/>
+                  <circle cx="614" cy="170" r="11"/><circle cx="652" cy="166" r="12"/><circle cx="728" cy="170" r="12"/>
+                  <circle cx="620" cy="210" r="10"/><circle cx="660" cy="208" r="11"/><circle cx="700" cy="212" r="10"/><circle cx="742" cy="208" r="11"/>
+                </g>
+                <g fill="#c4533a"><circle cx="646" cy="76" r="2"/><circle cx="656" cy="84" r="2"/><circle cx="696" cy="124" r="2"/><circle cx="724" cy="78" r="2"/><circle cx="618" cy="130" r="2"/><circle cx="656" cy="204" r="2"/></g>
+                <text class="map-label" x="662" y="172">Monte frutal</text>
+                <g transform="translate(750 150)"><circle class="pin-bg" r="13"/><text class="pin-num" text-anchor="middle" dy="4.5">8</text></g>
+              </g>
+
+              <!-- 9 Parche de calabazas -->
+              <g data-area="pumpkins">
+                <path class="area-shape" d="M592 262c58-6 118-4 178 0l-2 112c-58 4-118 4-176 0z" fill="url(#p-pumpkin)"/>
+                <text class="map-label" x="620" y="322">Calabazas</text>
+                <g transform="translate(750 282)"><circle class="pin-bg" r="13"/><text class="pin-num" text-anchor="middle" dy="4.5">9</text></g>
+              </g>
+
+              <!-- 10 Pradera de picnic -->
+              <g data-area="picnic">
+                <path class="area-shape" d="M592 398c58-4 118-4 178 0l-2 84c-58 4-118 4-176 0z" fill="#dbe6b8"/>
+                <g fill="#b58458"><rect x="606" y="414" width="26" height="10" rx="2"/><rect x="606" y="448" width="26" height="10" rx="2"/><rect x="646" y="430" width="26" height="10" rx="2"/></g>
+                <path d="M706 470v-30l22-16 22 16v30z" fill="#e8c15a" stroke="#c99a2e" stroke-width="2"/>
+                <text class="map-label-sm" x="690" y="418">Juegos</text>
+                <text class="map-label" x="604" y="498">Pradera de picnic</text>
+                <g transform="translate(750 474)"><circle class="pin-bg" r="13"/><text class="pin-num" text-anchor="middle" dy="4.5">10</text></g>
+              </g>
+
+              <!-- 7 Gallinas pastoriles -->
+              <g data-area="hens">
+                <path class="area-shape" d="M30 236c44-6 94-6 138 0l-2 112c-44 4-92 4-134 0z" fill="#e3d9a8"/>
+                <path d="M60 300l24-18 24 18v22H60z" fill="#b8462e" stroke="#7a4a2a" stroke-width="2"/>
+                <g fill="#fffbf2" stroke="#7a4a2a" stroke-width="1"><circle cx="126" cy="266" r="4"/><circle cx="140" cy="280" r="4"/><circle cx="118" cy="296" r="4"/><circle cx="146" cy="310" r="4"/><circle cx="50" cy="262" r="4"/><circle cx="128" cy="326" r="4"/></g>
+                <text class="map-label" x="44" y="342">Gallinas</text>
+                <g transform="translate(150 250)"><circle class="pin-bg" r="13"/><text class="pin-num" text-anchor="middle" dy="4.5">7</text></g>
+              </g>
+
+              <!-- 12 Laguna de patos -->
+              <g data-area="pond">
+                <path class="area-shape" d="M60 126c14-24 70-26 92-8 18 16 6 44-24 50-34 6-80-10-68-42z" fill="#a9cdd8"/>
+                <path d="M78 140c10-4 22-4 30 0M104 152c8-3 18-3 24 0" stroke="#e4f1f4" stroke-width="2" fill="none" stroke-linecap="round"/>
+                <text class="map-label" x="66" y="104">Laguna de patos</text>
+                <g transform="translate(140 132)"><circle class="pin-bg" r="13"/><text class="pin-num" text-anchor="middle" dy="4.5">12</text></g>
+              </g>
+
+              <!-- 11 Sendero perimetral -->
+              <g data-area="walk">
+                <path class="area-shape" d="M22 214C18 150 16 90 30 40c150-12 320-10 540-8" fill="none" stroke-linecap="round"/>
+                <path d="M22 214C18 150 16 90 30 40c150-12 320-10 540-8" fill="none" stroke="#b58458" stroke-width="3" stroke-dasharray="8 7" stroke-linecap="round"/>
+                <text class="map-label-sm" x="420" y="24">Sendero perimetral (1,5 km)</text>
+                <g transform="translate(36 60)"><circle class="pin-bg" r="13"/><text class="pin-num" text-anchor="middle" dy="4.5">11</text></g>
+              </g>
+
+              <!-- 2 Estacionamiento -->
+              <g data-area="parking">
+                <path class="area-shape" d="M30 392c40-4 86-4 126 0l-2 90c-40 4-82 4-122 0z" fill="#e2dccd"/>
+                <path d="M50 402v28M70 402v28M90 402v28M110 402v28M130 402v28M50 446v28M70 446v28M90 446v28M110 446v28M130 446v28" stroke="#fffbf2" stroke-width="2.5"/>
+                <text class="map-label" x="40" y="444">Estacionamiento</text>
+                <g transform="translate(140 404)"><circle class="pin-bg" r="13"/><text class="pin-num" text-anchor="middle" dy="4.5">2</text></g>
+              </g>
+
+              <!-- 1 Tienda de campo -->
+              <g data-area="shop">
+                <path class="area-shape" d="M196 356l56-34 56 34v62H196z" fill="#b8462e"/>
+                <path d="M196 356l56-34 56 34" fill="none" stroke="#7a4a2a" stroke-width="3" stroke-linejoin="round"/>
+                <rect x="236" y="378" width="32" height="40" fill="#7a4a2a"/>
+                <path d="M236 378l32 40M268 378l-32 40" stroke="#e8c15a" stroke-width="2"/>
+                <rect x="316" y="386" width="22" height="22" rx="3" fill="#fffbf2" stroke="#7a4a2a" stroke-width="2"/>
+                <text class="map-label-sm" x="319" y="401">WC</text>
+                <text class="map-label" x="190" y="444">Tienda de campo</text>
+                <g transform="translate(296 336)"><circle class="pin-bg" r="13"/><text class="pin-num" text-anchor="middle" dy="4.5">1</text></g>
+              </g>
+
+              <!-- 3 Puesto de cosecha -->
+              <g data-area="hut">
+                <path class="area-shape" d="M348 432l18-14 18 14v26h-36z" fill="#e8c15a" stroke="#c99a2e" stroke-width="2"/>
+                <text class="map-label-sm" x="330" y="478">Puesto de cosecha</text>
+                <g transform="translate(392 422)"><circle class="pin-bg" r="13"/><text class="pin-num" text-anchor="middle" dy="4.5">3</text></g>
+              </g>
+
+              <!-- entrance + compass -->
+              <text class="map-label-sm" x="214" y="500">Acceso</text>
+              <g class="map-compass" transform="translate(522 120)">
+                <circle r="20" fill="#fffbf2" stroke="#d6c6a3" stroke-width="2"/>
+                <path d="M0-14l5 14H-5z" fill="#1f4a33"/><path d="M0 14l5-14H-5z" fill="#c49a72"/>
+                <text x="0" y="-24" text-anchor="middle" font-size="12" font-weight="700" fill="#1f4a33">N</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="map-side">
+            <p class="map-legend-note">Elegí un sector para destacarlo en el mapa.<span class="map-swipe"> Deslizá el mapa horizontalmente para verlo completo.</span></p>
+            <ul class="area-list">
+              <li><button type="button" class="area-btn" data-area-btn="shop" data-num="1" aria-pressed="false" data-desc="El antiguo galpón de madera reciclado. Aboná tu cosecha, comprá huevos pastoriles, miel pura y verduras del día. Baños y cambiador para bebés al costado."><span class="area-num" aria-hidden="true">1</span><span class="area-name">Tienda de campo</span></button></li>
+              <li><button type="button" class="area-btn" data-area-btn="parking" data-num="2" aria-pressed="false" data-desc="Estacionamiento gratuito consolidado, con dos dársenas reservadas de accesibilidad preferencial junto al ingreso."><span class="area-num" aria-hidden="true">2</span><span class="area-name">Estacionamiento</span></button></li>
+              <li><button type="button" class="area-btn" data-area-btn="hut" data-num="3" aria-pressed="false" data-desc="Punto de partida. Retirá canastas y recipientes, consultá la pizarra y pesamos tus envases vacíos."><span class="area-num" aria-hidden="true">3</span><span class="area-name">Puesto de cosecha</span></button></li>
+              <li><button type="button" class="area-btn" data-area-btn="strawberries" data-num="4" aria-pressed="false" data-desc="Variedades cuatro estaciones en canteros elevados de fácil recolección, de junio a septiembre. La primera hilera es accesible sentado."><span class="area-num" aria-hidden="true">4</span><span class="area-name">Frutillas</span></button></li>
+              <li><button type="button" class="area-btn" data-area-btn="raspberries" data-num="5" aria-pressed="false" data-desc="Hileras de verano y otoño con pasillos amplios de pasto. Las frambuesas de otoño continúan dando fruto hasta las primeras heladas."><span class="area-num" aria-hidden="true">5</span><span class="area-name">Frambuesas</span></button></li>
+              <li><button type="button" class="area-btn" data-area-btn="corn" data-num="6" aria-pressed="false" data-title="Choclos y girasoles" data-desc="Girá los choclos hacia abajo para desprenderlos del tallo. Flores de corte al fondo, con tijeras disponibles en el puesto."><span class="area-num" aria-hidden="true">6</span><span class="area-name">Choclos y girasoles</span></button></li>
+              <li><button type="button" class="area-btn" data-area-btn="hens" data-num="7" aria-pressed="false" data-title="Gallinas pastoriles" data-desc="Trescientas ponedoras en gallineros móviles sobre pasturas rotativas. Podés mirarlas desde el cerco; por favor no las alimentes."><span class="area-num" aria-hidden="true">7</span><span class="area-name">Gallinas pastoriles</span></button></li>
+              <li><button type="button" class="area-btn" data-area-btn="orchard" data-num="8" aria-pressed="false" data-title="Monte frutal" data-desc="Manzanos, perales y ciruelos tradicionales. Sin escaleras: dejamos las ramas bajas para que coseches con comodidad."><span class="area-num" aria-hidden="true">8</span><span class="area-name">Monte frutal</span></button></li>
+              <li><button type="button" class="area-btn" data-area-btn="pumpkins" data-num="9" aria-pressed="false" data-title="Sector calabazas" data-desc="Abre a mediados de octubre. Carretillas en la tranquera y calabazas clasificadas por tamaño en el puesto."><span class="area-num" aria-hidden="true">9</span><span class="area-name">Calabazas</span></button></li>
+              <li><button type="button" class="area-btn" data-area-btn="picnic" data-num="10" aria-pressed="false" data-title="Pradera de picnic" data-desc="Mesas rústicas, galpón de juegos con fardos de paja y arenero. Traé una manta y disfrutá de la tarde en familia."><span class="area-num" aria-hidden="true">10</span><span class="area-name">Pradera de picnic</span></button></li>
+              <li><button type="button" class="area-btn" data-area-btn="walk" data-num="11" aria-pressed="false" data-desc="Circuito de 1,5 km bordeando los cercos nativos y el arroyo. Mascotas con correa bienvenidas, con cestos en ambos extremos."><span class="area-num" aria-hidden="true">11</span><span class="area-name">Sendero perimetral</span></button></li>
+              <li><button type="button" class="area-btn" data-area-btn="pond" data-num="12" aria-pressed="false" data-desc="Hogar de nuestros patos y aves acuáticas silvestres. Bancos de descanso en la ribera sur."><span class="area-num" aria-hidden="true">12</span><span class="area-name">Laguna de patos</span></button></li>
+              <li><button type="button" class="area-btn" data-area-btn="garden" data-num="13" aria-pressed="false" data-desc="Nuestros canteros regenerativos e invernáculos. Se visitan únicamente con el recorrido guiado, miércoles y sábados a las 10:30 hs."><span class="area-num" aria-hidden="true">13</span><span class="area-name">Huerta agroecológica</span></button></li>
+            </ul>
+            <div class="area-panel" data-area-panel aria-live="polite">
+              <div class="area-panel-head"><span class="area-num" data-panel-num aria-hidden="true">1</span><h3 data-panel-title>Tienda de campo</h3></div>
+              <p data-panel-text>El antiguo galpón de madera reciclado. Aboná tu cosecha, comprá huevos pastoriles, miel pura y verduras del día. Baños y cambiador para bebés al costado.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ HORARIOS DE ATENCIÓN ============================ -->
+    <section class="section visit-hours bg-paper" id="hours" aria-labelledby="hours-title">
+      <div class="container">
+        <div class="row g-4 align-items-end section-head">
+          <div class="col-lg-7">
+            <p class="eyebrow"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg>Horarios</p>
+            <h2 class="section-title" id="hours-title">Cuándo estamos abiertos</h2>
+          </div>
+          <div class="col-lg-5">
+            <p class="status-pill mb-0" data-open-status><span class="status-dot" aria-hidden="true"></span><span class="status-text">Tienda abierta de martes a domingo</span></p>
+          </div>
+        </div>
+        <div class="row g-4">
+          <div class="col-lg-6">
+            <div class="info-card">
+              <h3><svg class="ico" aria-hidden="true"><use href="#i-barn"/></svg>Tienda de campo</h3>
+              <table class="hours-table">
+                <caption class="visually-hidden">Horarios de apertura de la tienda del vivero por día</caption>
+                <tbody>
+                  <tr data-hours-row data-day="1"><th scope="row">Lunes</th><td>Cerrado <span class="hours-aside">heladera de confianza disponible</span></td></tr>
+                  <tr data-hours-row data-day="2"><th scope="row">Martes</th><td>08:30 a 18:00 hs</td></tr>
+                  <tr data-hours-row data-day="3"><th scope="row">Miércoles</th><td>08:30 a 18:00 hs</td></tr>
+                  <tr data-hours-row data-day="4"><th scope="row">Jueves</th><td>08:30 a 18:00 hs</td></tr>
+                  <tr data-hours-row data-day="5"><th scope="row">Viernes</th><td>08:30 a 18:00 hs</td></tr>
+                  <tr data-hours-row data-day="6"><th scope="row">Sábado</th><td>08:00 a 18:00 hs</td></tr>
+                  <tr data-hours-row data-day="0"><th scope="row">Domingo</th><td>09:00 a 16:00 hs</td></tr>
+                </tbody>
+              </table>
+              <p class="card-note mt-0">Feriados de 9 a 16 hs. Cerrado 25 y 26 de diciembre y 1 de enero.</p>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="info-card pyo-hours-card">
+              <h3><svg class="ico" aria-hidden="true"><use href="#i-berry"/></svg>Huertas y actividades</h3>
+              <table class="hours-table">
+                <caption class="visually-hidden">Horarios de cosecha propia y otros servicios</caption>
+                <tbody>
+                  <tr><th scope="row">Cosechá vos mismo</th><td>Todos los días 09:00 a 17:00 hs <span class="hours-aside">junio a octubre, último ingreso 16 hs</span></td></tr>
+                  <tr><th scope="row">Sector calabazas</th><td>Todos los días 09:00 a 17:00 hs <span class="hours-aside">17 de octubre al 1 de noviembre</span></td></tr>
+                  <tr><th scope="row">Paseo guiado</th><td>Mié &amp; Sáb 10:30 hs <span class="hours-aside">aprox. 90 minutos, con reserva previa</span></td></tr>
+                  <tr><th scope="row">Heladera de confianza</th><td>Todos los días 07:00 a 21:00 hs <span class="hours-aside">huevos, leche y manteca en la tranquera</span></td></tr>
+                  <tr><th scope="row">Sendero perimetral</th><td>Del amanecer al atardecer <span class="hours-aside">acceso libre todo el año</span></td></tr>
+                </tbody>
+              </table>
+              <p class="card-note mt-0">Las huertas cierran por precaución en caso de lluvias fuertes o viento intenso. Publicamos cualquier novedad en la pizarra web a las 8 hs.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ CÓMO LLEGAR ============================ -->
+    <section class="section bg-cream" id="directions" aria-labelledby="directions-title">
+      <div class="container">
+        <div class="row g-4 align-items-end section-head">
+          <div class="col-lg-7">
+            <p class="eyebrow"><svg class="ico" aria-hidden="true"><use href="#i-car"/></svg>Cómo llegar</p>
+            <h2 class="section-title" id="directions-title">Por el camino rural, cruzando el puente de piedra</h2>
+          </div>
+          <div class="col-lg-5">
+            <p class="section-lead">Estamos a pocos minutos del centro urbano. El camino está señalizado hasta la tranquera; el último tramo es de tierra consolidada, por favor circulá despacio.</p>
+          </div>
+        </div>
+        <div class="address-card">
+          <address><strong>Vivero Propio</strong>Camino Rural Km 4, Provincia de Buenos Aires, Argentina</address>
+          <div class="address-actions">
+            <button type="button" class="btn btn-straw" data-copy="Vivero Propio, Camino Rural Km 4, Provincia de Buenos Aires, Argentina"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg><span class="copy-label">Copiar dirección</span></button>
+            <a class="btn btn-outline-green" href="https://www.google.com/maps" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>Abrir en mapas</a>
+          </div>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-3">
+            <div class="route-card">
+              <h3><svg class="ico" aria-hidden="true"><use href="#i-car"/></svg>En auto</h3>
+              <p>Desde la ruta principal, seguí los carteles rurales hacia Camino Rural Km 4. El ingreso está a la izquierda, inmediatamente después del puente de piedra.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="route-card">
+              <h3><svg class="ico" aria-hidden="true"><use href="#i-bus"/></svg>En transporte público</h3>
+              <p>La línea local que conecta la estación con el pueblo tiene parada en el cruce de Vivero Propio. Son cinco minutos de caminata por el sendero peatonal.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="route-card">
+              <h3><svg class="ico" aria-hidden="true"><use href="#i-bike"/></svg>En bicicleta</h3>
+              <p>Nos encontramos sobre el circuito rural cicloturístico. Disponemos de bicicleteros junto a la tienda y un vaso de jugo de manzana fresco de cortesía para quien llegue pedaleando.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="route-card">
+              <h3><svg class="ico" aria-hidden="true"><use href="#i-tractor"/></svg>En tren / remís</h3>
+              <p>La estación de tren más cercana está a 8 km. En la parada hay remises disponibles, o comunicate con la agencia local para coordinar tu viaje.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ ACCESIBILIDAD Y MASCOTAS ============================ -->
+    <section class="section bg-paper" id="access" aria-labelledby="access-title">
+      <div class="container">
+        <div class="row g-4 g-lg-5">
+          <div class="col-lg-7">
+            <p class="eyebrow"><svg class="ico" aria-hidden="true"><use href="#i-access"/></svg>Accesibilidad</p>
+            <h2 class="section-title" id="access-title">Recorrer el vivero con comodidad</h2>
+            <p class="section-lead mb-4">La mayor parte del predio es llana. Si tenés alguna consulta sobre una necesidad puntual, comunicate con la tienda y con gusto te orientamos.</p>
+            <ul class="access-list">
+              <li><svg class="ico" aria-hidden="true"><use href="#i-parking"/></svg><span><strong>Estacionamiento preferencial</strong>Dos dársenas amplias sobre terreno firme junto al acceso de la tienda.</span></li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-access"/></svg><span><strong>Tienda y patio nivelados</strong>Ingreso sin escalones, pasillos amplios y mostrador de atención accesible.</span></li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-berry"/></svg><span><strong>Frutillas en canteros elevados</strong>Hileras a la altura de la cintura, con el primer tramo accesible para cosechar cómodamente sentados.</span></li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-sprout"/></svg><span><strong>Senderos de pasto firme</strong>Caminos segados hacia el monte frutal aptos para cochecitos y sillas de ruedas en días secos.</span></li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-basket"/></svg><span><strong>Equipamiento disponible</strong>Silla de ruedas manual y carritos de recolección de uso gratuito en el puesto.</span></li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg><span><strong>Baño accesible</strong>Con cambiador para bebés, junto a la tienda, habilitado mientras las huertas estén abiertas.</span></li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg><span><strong>Hora tranquila</strong>Martes de 8:30 a 9:30 hs: sin música ambiental, menor afluencia y personal dedicado.</span></li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-dog"/></svg><span><strong>Perros de asistencia</strong>Bienvenidos en todas las instalaciones del predio, incluidas las zonas de cultivo.</span></li>
+            </ul>
+          </div>
+          <div class="col-lg-5" id="dogs">
+            <div class="info-card">
+              <h3><svg class="ico" aria-hidden="true"><use href="#i-dog"/></svg>Visitas con mascotas</h3>
+              <p class="text-muted-farm">Amamos a los perros, pero por normas sanitarias no pueden ingresar donde se cultivan o cosechan alimentos. Les pedimos mantenerlos con correa corta en todo momento.</p>
+              <div class="dogs-grid">
+                <div class="dogs-col dogs-yes">
+                  <h4 class="h6-farm"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Permitido</h4>
+                  <ul>
+                    <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Estacionamiento y patio central</li>
+                    <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Galería exterior y bancos</li>
+                    <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Sendero perimetral</li>
+                    <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Pradera de picnic</li>
+                  </ul>
+                </div>
+                <div class="dogs-col dogs-no">
+                  <h4 class="h6-farm"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg>No permitido</h4>
+                  <ul>
+                    <li><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg>Huertas de frutas y monte frutal</li>
+                    <li><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg>Interior de la tienda de campo</li>
+                    <li><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg>Línea de cerco de las gallinas</li>
+                    <li><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg>Sector de calabazas</li>
+                  </ul>
+                </div>
+              </div>
+              <p class="dogs-note"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg><span>Hay bebederos con agua fresca y un poste de sujeción a la sombra junto a la tienda, y cestos en el sendero perimetral. Los perros guía o de asistencia tienen acceso a todas las áreas.</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ PREGUNTAS FRECUENTES ============================ -->
+    <section class="section faq bg-cream" id="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="section-head text-lg-center">
+          <p class="eyebrow justify-content-lg-center"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg>Preguntas frecuentes</p>
+          <h2 class="section-title" id="faq-title">Dudas habituales al visitarnos</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>¿Tengo que reservar para cosechar?<span class="faq-toggle" aria-hidden="true"><svg class="ico"><use href="#i-plus"/></svg></span></summary>
+            <div class="faq-answer"><p>No hace falta. Podés venir en cualquier momento en que las huertas estén abiertas, de 9 a 17 hs (último ingreso 16 hs). Únicamente el paseo guiado y los talleres con cupo requieren reserva previa.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>¿Se cobra entrada al predio?<span class="faq-toggle" aria-hidden="true"><svg class="ico"><use href="#i-plus"/></svg></span></summary>
+            <div class="faq-answer"><p>No cobramos entrada ni costo por recorrer los senderos. Solo abonás por peso lo que decidas cosechar, y las canastas salen $200 c/u si no traés tus propios recipientes.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>¿Cómo sé qué hay maduro antes de salir de casa?<span class="faq-toggle" aria-hidden="true"><svg class="ico"><use href="#i-plus"/></svg></span></summary>
+            <div class="faq-answer"><p>Podés consultar la <a href="index.html#pyo">pizarra de cosecha</a> que actualizamos todos los días a las 8 hs, o suscribirte al boletín de los jueves para recibir los avisos de la semana.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>¿Los chicos pueden participar de la cosecha?<span class="faq-toggle" aria-hidden="true"><svg class="ico"><use href="#i-plus"/></svg></span></summary>
+            <div class="faq-answer"><p>¡Por supuesto! Las frutillas en canteros elevados están a la altura ideal de sus manos. Les pedimos a los adultos acompañarlos en los surcos y enseñarles a dejar los frutos verdes para que sigan creciendo.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>¿Podemos comer fruta mientras cosechamos?<span class="faq-toggle" aria-hidden="true"><svg class="ico"><use href="#i-plus"/></svg></span></summary>
+            <div class="faq-answer"><p>Probar un fruto para constatar el punto de maduración está bien. Les pedimos pesar y abonar el resto antes de comer; la pradera de picnic es el espacio ideal para disfrutarlo.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>¿Qué pasa en caso de lluvia?<span class="faq-toggle" aria-hidden="true"><svg class="ico"><use href="#i-plus"/></svg></span></summary>
+            <div class="faq-answer"><p>Una llovizna suave no interrumpe la actividad, y la fruta suele estar radiante la mañana siguiente. En caso de tormentas fuertes o viento intenso cerramos las huertas por seguridad y lo publicamos en la web a las 8 hs.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>¿Qué medios de pago aceptan?<span class="faq-toggle" aria-hidden="true"><svg class="ico"><use href="#i-plus"/></svg></span></summary>
+            <div class="faq-answer"><p>Aceptamos tarjetas de débito, crédito, cobro sin contacto y efectivo tanto en el puesto de cosecha como en la tienda de campo. La heladera de confianza funciona con lector de cobro electrónico o buzón en efectivo.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>¿Se pueden coordinar visitas escolares o grupos?<span class="faq-toggle" aria-hidden="true"><svg class="ico"><use href="#i-plus"/></svg></span></summary>
+            <div class="faq-answer"><p>Recibimos contingentes escolares y grupos de hasta 40 personas los días de semana por la mañana, con recorrido didáctico y taller de cosecha. Escribinos a <a href="mailto:contacto@viveropropio.com.ar">contacto@viveropropio.com.ar</a> con tus fechas y cantidad de asistentes.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ LLAMADO A LA ACCIÓN ============================ -->
+    <section class="cta-band bg-cream" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta-card">
+          <div>
+            <h2 id="cta-title">¿No podés acercarte esta semana?</h2>
+            <p>Hacé tu pedido en la tienda online para retirar cuando quieras, o recibí una caja de verduras frescas cada jueves.</p>
+          </div>
+          <div class="d-flex flex-wrap gap-2">
+            <a class="btn btn-straw btn-lg" href="shop.html">Ir a la tienda online</a>
+            <a class="btn btn-outline-light btn-lg" href="index.html#boxes">Cajas de verduras</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================ PIE DE PÁGINA ============================ -->
+  <footer class="site-footer">
+    <div class="footer-edge" aria-hidden="true"></div>
+    <div class="container">
+      <div class="row g-4 g-lg-5 footer-top">
+        <div class="col-lg-4">
+          <a class="brand brand-light" href="index.html" aria-label="Vivero Propio, inicio">
+            <svg class="brand-mark" aria-hidden="true"><use href="#logo"/></svg>
+            <span class="brand-text">
+              <span class="brand-name">Vivero Propio</span>
+              <span class="brand-sub">Campo y Granja Agroecológica</span>
+            </span>
+          </a>
+          <p class="footer-blurb">Un vivero y granja familiar que cultiva verduras, frutas, plantas y alimentos agroecológicos sobre 60 hectáreas de suelo vivo. Tienda de campo, cajas semanales y cosecha propia de junio a octubre.</p>
+          <ul class="social-list">
+            <li><a href="#" aria-label="Vivero Propio en Instagram"><svg class="ico" aria-hidden="true"><use href="#i-ig"/></svg></a></li>
+            <li><a href="#" aria-label="Vivero Propio en Facebook"><svg class="ico" aria-hidden="true"><use href="#i-fb"/></svg></a></li>
+            <li><a href="#" aria-label="Vivero Propio en YouTube"><svg class="ico" aria-hidden="true"><use href="#i-yt"/></svg></a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-2">
+          <h2 class="footer-title">Explorar</h2>
+          <ul class="footer-links">
+            <li><a href="index.html#season">De estación ahora</a></li>
+            <li><a href="index.html#boxes">Cajas de verduras</a></li>
+            <li><a href="index.html#pyo">Cosechá vos mismo</a></li>
+            <li><a href="index.html#events">Eventos campestres</a></li>
+            <li><a href="shop.html">Tienda online</a></li>
+            <li><a href="visit.html#faq">Preguntas frecuentes</a></li>
+          </ul>
+        </div>
+
+        <div class="col-12 col-md-4 col-lg-3 order-last order-md-0">
+          <h2 class="footer-title">Horarios de la tienda</h2>
+          <ul class="hours-list" data-hours data-tz="America/Argentina/Buenos_Aires">
+            <li data-day="1" data-open="" data-close=""><span>Lunes</span><span>Cerrado</span></li>
+            <li data-day="2" data-open="08:30" data-close="18:00"><span>Martes</span><span>08:30 a 18:00 hs</span></li>
+            <li data-day="3" data-open="08:30" data-close="18:00"><span>Miércoles</span><span>08:30 a 18:00 hs</span></li>
+            <li data-day="4" data-open="08:30" data-close="18:00"><span>Jueves</span><span>08:30 a 18:00 hs</span></li>
+            <li data-day="5" data-open="08:30" data-close="18:00"><span>Viernes</span><span>08:30 a 18:00 hs</span></li>
+            <li data-day="6" data-open="08:00" data-close="18:00"><span>Sábado</span><span>08:00 a 18:00 hs</span></li>
+            <li data-day="0" data-open="09:00" data-close="16:00"><span>Domingo</span><span>09:00 a 16:00 hs</span></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-3">
+          <h2 class="footer-title">Ubicación</h2>
+          <address class="footer-address">
+            Vivero Propio, Camino Rural Km 4<br>
+            Provincia de Buenos Aires, Argentina
+          </address>
+          <ul class="footer-contact">
+            <li><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><a href="tel:+541145550180">(011) 4555-0180</a></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg><a href="mailto:contacto@viveropropio.com.ar">contacto@viveropropio.com.ar</a></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg><a href="visit.html#directions">Cómo llegar y estacionamiento</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; Vivero Propio. Cultivado, cosechado y envasado en nuestra tierra.</p>
+        <p>Plantilla adaptada para <a href="#">Vivero Propio</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/vendor/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

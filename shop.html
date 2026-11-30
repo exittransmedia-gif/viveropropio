@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <script>document.documentElement.classList.add('js')</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tienda de Campo &mdash; Vivero Propio</title>
+  <meta name="description" content="Encargá verduras recién cosechadas, huevos pastoriles, miel pura de monte frutal, dulces artesanales y cajas de carne pastoril de Vivero Propio. Retiro gratuito o envíos a domicilio.">
+  <meta name="theme-color" content="#1f4a33">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="logo" viewBox="0 0 48 48">
+      <clipPath id="logo-clip"><circle cx="24" cy="24" r="23"/></clipPath>
+      <g clip-path="url(#logo-clip)">
+        <rect width="48" height="48" style="fill:var(--green-800)"/>
+        <circle cx="24" cy="27" r="9.5" style="fill:var(--straw)"/>
+        <rect y="27" width="48" height="21" style="fill:var(--soil)"/>
+        <path d="M24 27 1 48M24 27 12 48M24 27v21M24 27l12 21M24 27l23 21" style="fill:none;stroke:var(--straw);stroke-width:1.8;opacity:.6"/>
+      </g>
+      <circle cx="24" cy="24" r="22.2" style="fill:none;stroke:var(--straw);stroke-width:1.4;opacity:.5"/>
+    </symbol>
+    <symbol id="i-root" viewBox="0 0 24 24"><path d="M16.2 7.8c-3.4-1.6-7.3.9-9.2 4.9L3.6 20.4l7.7-3.4c4-1.9 6.5-5.8 4.9-9.2z"/><path d="M8.3 13.4l1.9 1.9M11 10.6l1.6 1.6"/><path d="M16.2 7.8 20 4M16.2 7.8 15.3 3M16.2 7.8 21 8.7"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19C5 10 11 4 20 4c0 9-6 15-15 15z"/><path d="M5 19 14.5 9.5M10 14.2H7M13 11.2V8.4"/></symbol>
+    <symbol id="i-apple" viewBox="0 0 24 24"><path d="M12 7.2c-1.6-1-5-1.4-6.4 1.5-1.5 3-.6 8.3 2.4 10.8 1.5 1.2 2.8.8 4 .3 1.2.5 2.5.9 4-.3 3-2.5 3.9-7.8 2.4-10.8-1.4-2.9-4.8-2.5-6.4-1.5z"/><path d="M12 7.2c0-2 .5-3.4 1.8-4.4"/><path d="M12.8 5c1.4-1.7 3.4-2 4.9-1.6-.5 1.8-2.4 2.6-4.9 1.6z"/></symbol>
+    <symbol id="i-berry" viewBox="0 0 24 24"><path d="M12 7.5c-4 0-7 1.9-7 4.8 0 4 4 7.9 7 8.9 3-1 7-4.9 7-8.9 0-2.9-3-4.8-7-4.8z"/><path d="M8.6 4.5 12 7.5l3.4-3M12 7.5V3"/><path d="M9.2 11.5h.01M14.8 11.5h.01M12 14.2h.01M9.8 16.8h.01M14.2 16.8h.01"/></symbol>
+    <symbol id="i-squash" viewBox="0 0 24 24"><path d="M12 7.5c-5 0-8.2 2.5-8.2 6.4S7 20.4 12 20.4s8.2-2.6 8.2-6.5S17 7.5 12 7.5z"/><path d="M12 7.5c-2.2 2.1-2.6 10.7 0 12.9M12 7.5c2.2 2.1 2.6 10.7 0 12.9"/><path d="M12 7.5c0-2 1-3.5 2.6-4.1"/></symbol>
+    <symbol id="i-pod" viewBox="0 0 24 24"><path d="M4 19C6 10.5 12 5 20 4c0 7.4-5.2 13.3-16 15z"/><circle cx="9.2" cy="14.3" r="1.5"/><circle cx="12.6" cy="11.2" r="1.5"/><circle cx="16" cy="8.2" r="1.5"/></symbol>
+    <symbol id="i-allium" viewBox="0 0 24 24"><path d="M12 3.5c-1 3.2-7 6.2-7 11.2 0 3.3 3.1 5.3 7 5.3s7-2 7-5.3c0-5-6-8-7-11.2z"/><path d="M12 20v1.6M9.8 20.2l-.6 1.4M14.2 20.2l.6 1.4M12 8v6"/></symbol>
+    <symbol id="i-corn" viewBox="0 0 24 24"><path d="M12 3c-2.8 0-4 4-4 8.2S9.2 19.6 12 21c2.8-1.4 4-5.6 4-9.8S14.8 3 12 3z"/><path d="M8.3 8.5h7.4M8 12.2h8M8.6 16h6.8M12 3.5V20.5"/><path d="M8 12c-2.8 1-3.8 4-3 8.4M16 12c2.8 1 3.8 4 3 8.4"/></symbol>
+    <symbol id="i-tomato" viewBox="0 0 24 24"><circle cx="12" cy="13.6" r="7"/><path d="M8.6 7.2 12 8.8l3.4-1.6M12 8.8V4.2"/></symbol>
+    <symbol id="i-stalk" viewBox="0 0 24 24"><path d="M8 21V9.5M12 21V5.5M16 21V10.5"/><path d="M8 9.5 6.6 7.4M8 9.5l1.4-2.1M12 5.5l-1.4-2.1M12 5.5l1.4-2.1M16 10.5l-1.4-2.1M16 10.5l1.4-2.1"/></symbol>
+    <symbol id="i-sprout" viewBox="0 0 24 24"><path d="M12 21v-9"/><path d="M12 12C12 8 9 6 4.8 6c0 4 3 6 7.2 6z"/><path d="M12 10.2c0-3.6 2.6-6.2 7.2-6.2 0 4-3 6.2-7.2 6.2z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.2V12l3.2 2"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M21 16.4v2.7a1.8 1.8 0 0 1-2 1.8 17.8 17.8 0 0 1-7.8-2.8 17.5 17.5 0 0 1-5.4-5.4A17.8 17.8 0 0 1 3 4.9 1.8 1.8 0 0 1 4.8 3h2.7a1.8 1.8 0 0 1 1.8 1.5c.1.9.3 1.7.6 2.5a1.8 1.8 0 0 1-.4 1.9L8.3 10.1a14.4 14.4 0 0 0 5.4 5.4l1.2-1.2a1.8 1.8 0 0 1 1.9-.4c.8.3 1.6.5 2.5.6a1.8 1.8 0 0 1 1.7 1.9z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></symbol>
+    <symbol id="i-basket" viewBox="0 0 24 24"><path d="M3 10h18l-1.6 8.4A2 2 0 0 1 17.4 20H6.6a2 2 0 0 1-2-1.6L3 10z"/><path d="M8 10l3-6M16 10l-3-6M9 14v3M12 14v3M15 14v3"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-chev-l" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+    <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6.5h11v9.5H3zM14 9.5h3.8l3.2 3.2V16h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></symbol>
+    <symbol id="i-barn" viewBox="0 0 24 24"><path d="M3.5 10.5 12 4l8.5 6.5V20h-17z"/><path d="M9 20v-6h6v6M9 14l6 6M15 14l-6 6M10.5 9h3"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-dog" viewBox="0 0 24 24"><path d="M8 5.5 4.8 4 3.6 9.3l2.2 1.8V15a6.2 6.2 0 0 0 12.4 0v-3.9l2.2-1.8L19.2 4 16 5.5"/><path d="M8 5.5A8.5 8.5 0 0 1 12 4.6c1.4 0 2.7.3 4 .9"/><path d="M10 11.2h.01M14 11.2h.01M10.8 15h2.4L12 16.4z"/></symbol>
+    <symbol id="i-access" viewBox="0 0 24 24"><circle cx="11" cy="4.5" r="1.8"/><path d="M11 7.5V13h5l2.2 5"/><path d="M11 10h4.5"/><path d="M8 11.2a5.2 5.2 0 1 0 7.4 6.6"/></symbol>
+    <symbol id="i-car" viewBox="0 0 24 24"><path d="M4 16v-4.2L6.3 7h114l2.3 4.8V16H4z"/><path d="M4 12h16"/><circle cx="7.6" cy="16.4" r="1.8"/><circle cx="16.4" cy="16.4" r="1.8"/></symbol>
+    <symbol id="i-bus" viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="14" rx="2.2"/><path d="M5 10.5h14M8 17.5V20M16 17.5V20"/><path d="M8.5 14h.01M15.5 14h.01"/></symbol>
+    <symbol id="i-bike" viewBox="0 0 24 24"><circle cx="6" cy="16" r="3.6"/><circle cx="18" cy="16" r="3.6"/><path d="M6 16l3.6-6.8h6.2L18 16M9.6 9.2 8.4 6.5H6.6M12 16l3.8-6.8M14.4 6.5h2.2"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
+    <symbol id="i-egg" viewBox="0 0 24 24"><path d="M12 3c-3.5 0-6.5 6-6.5 10.5a6.5 6.5 0 0 0 13 0C18.5 9 15.5 3 12 3z"/></symbol>
+    <symbol id="i-jar" viewBox="0 0 24 24"><path d="M7.2 3.8h9.6v3H7.2z"/><path d="M6.6 6.8h10.8l.6 2.2v9.5a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V9z"/><path d="M8.6 11.5h6.8v4.2H8.6z"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 11v5.2M12 7.8h.01"/></symbol>
+    <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z"/><path d="M14.5 7.5v2M14.5 11v2M14.5 14.5v2"/></symbol>
+    <symbol id="i-tractor" viewBox="0 0 24 24"><circle cx="7" cy="16" r="4"/><circle cx="18.2" cy="17.6" r="2.4"/><path d="M5 12V6h6.5l1.8 6H19v3.6"/><path d="M11.5 6v6H5M3 6h10"/></symbol>
+    <symbol id="i-parking" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M10 16.5v-9h3.2a2.7 2.7 0 0 1 0 5.4H10"/></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/></symbol>
+    <symbol id="i-fb" viewBox="0 0 24 24"><path d="M14 21v-7h2.6l.4-3H14V9.4c0-.9.3-1.5 1.6-1.5H17V5.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9V11H8.4v3H11v7"/></symbol>
+    <symbol id="i-yt" viewBox="0 0 24 24"><rect x="2.8" y="5.5" width="18.4" height="13" rx="4"/><path d="M10.2 9.2v5.6l4.8-2.8z"/></symbol>
+  </svg>
+  <a class="skip-link" href="#main">Saltar al contenido principal</a>
+
+  <!-- ============================ BARRA SUPERIOR ============================ -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <p class="topbar-status" data-open-status>
+        <span class="status-dot" aria-hidden="true"></span>
+        <span class="status-text">Tienda abierta de martes a domingo</span>
+      </p>
+      <p class="topbar-note">
+        <svg class="ico" aria-hidden="true"><use href="#i-sprout"/></svg>
+        Cosechá vos mismo: todos los días de 9 a 17 hs (último ingreso 16 hs)
+      </p>
+      <a class="topbar-phone" href="tel:+541145550180">
+        <svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>(011) 4555-0180
+      </a>
+    </div>
+  </div>
+
+  <!-- ============================ ENCABEZADO ============================ -->
+  <header class="site-header" data-sticky-header>
+    <nav class="navbar navbar-expand-lg" aria-label="Navegación principal">
+      <div class="container">
+        <a class="brand" href="index.html" aria-label="Vivero Propio, inicio">
+          <svg class="brand-mark" aria-hidden="true"><use href="#logo"/></svg>
+          <span class="brand-text">
+            <span class="brand-name">Vivero Propio</span>
+            <span class="brand-sub">Tienda de campo &middot; Cajas de verduras &middot; Cosechá vos mismo</span>
+          </span>
+        </a>
+
+        <div class="header-actions">
+          <button class="cart-btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#basket" aria-controls="basket" data-cart-link aria-label="Abrir carrito, 0 productos">
+            <svg class="ico" aria-hidden="true"><use href="#i-basket"/></svg><span class="cart-count is-empty" data-cart-count>0</span>
+          </button>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#main-nav" aria-controls="main-nav" aria-expanded="false" aria-label="Abrir menú">
+            <span class="toggler-bar"></span>
+            <span class="toggler-bar"></span>
+            <span class="toggler-bar"></span>
+          </button>
+        </div>
+
+        <div class="collapse navbar-collapse" id="main-nav">
+          <ul class="navbar-nav">
+            <li class="nav-item"><a class="nav-link" href="index.html#season" data-spy="season">De estación</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html#boxes" data-spy="boxes">Cajas de verduras</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html#pyo" data-spy="pyo">Cosechá vos mismo</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html#events" data-spy="events">Eventos</a></li>
+            <li class="nav-item"><a class="nav-link active" href="shop.html" aria-current="page">Tienda</a></li>
+            <li class="nav-item"><a class="nav-link" href="visit.html">Visitanos</a></li>
+          </ul>
+          <a class="btn btn-straw nav-cta" href="index.html#boxes">Pedí tu caja</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- ============================ HERO DE PÁGINA ============================ -->
+    <section class="page-hero" aria-labelledby="shop-title">
+      <div class="container">
+        <div class="row g-4 g-lg-5 align-items-center">
+          <div class="col-lg-6">
+            <p class="eyebrow"><svg class="ico" aria-hidden="true"><use href="#i-barn"/></svg>La tienda del vivero, online</p>
+            <h1 id="shop-title">Llená tu canasta directo de las <span class="hand-underline">estanterías del galpón<svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 15C58 8 136 5 198 8c40 2 72 4 98 1"/><path d="M42 20c64-5 150-6 226-3"/></svg></span></h1>
+            <p class="page-hero-lead">Verduras cosechadas la misma mañana de tu retiro, huevos de gallinas libres sobre pastura, miel pura de monte frutal, dulces y conservas caseras y cajas de carne vacuna y ovina pastoril. Realizá tu pedido antes de las 20 hs para retirar al día siguiente.</p>
+            <ul class="hero-chips">
+              <li><svg class="ico" aria-hidden="true"><use href="#i-barn"/></svg>Retiro sin cargo</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-truck"/></svg>Envíos Martes y Viernes</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-sprout"/></svg>Cosechado a menos de 10 km</li>
+            </ul>
+          </div>
+          <div class="col-lg-6">
+            <div class="page-hero-media">
+              <img src="img/shop-hero.jpg" alt="Calabazas, zapallos y tomates exhibidos en la tienda de campo" width="960" height="720" fetchpriority="high">
+            </div>
+          </div>
+        </div>
+        <ol class="steps-strip">
+          <li><span class="step-num" aria-hidden="true">1</span><span><strong>Armá tu pedido</strong>Los productos quedan guardados en este dispositivo para que continúes cuando quieras.</span></li>
+          <li><span class="step-num" aria-hidden="true">2</span><span><strong>Retirá o recibilo</strong>Elegí un día para retirar por el vivero o consultá por nuestros repartos locales a domicilio.</span></li>
+          <li><span class="step-num" aria-hidden="true">3</span><span><strong>Abonás al recibir</strong>Con tarjeta de débito/crédito o efectivo al retirar en el vivero o al recibir en tu puerta.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============================ PRODUCTOS ============================ -->
+    <section class="shop-main" id="products" aria-labelledby="products-title">
+      <div class="container">
+        <div class="row g-3 align-items-end section-head">
+          <div class="col-lg-7">
+            <p class="eyebrow"><svg class="ico" aria-hidden="true"><use href="#i-basket"/></svg>Nuestras estanterías esta semana</p>
+            <h2 class="section-title" id="products-title">Lo que hay en la tienda</h2>
+          </div>
+          <div class="col-lg-5">
+            <p class="section-lead">La disponibilidad sigue el ritmo de las estaciones y el clima. Si algún producto se agota antes de tu retiro, lo reemplazamos por el más similar o te descontamos el valor al pagar.</p>
+          </div>
+        </div>
+
+        <div class="shop-toolbar">
+          <div class="chip-row" role="group" aria-label="Filtrar por categoría">
+            <button type="button" class="chip" data-filter="all" aria-pressed="true">Todos <span class="chip-count">20</span></button>
+            <button type="button" class="chip" data-filter="veg" aria-pressed="false">Verduras y frutas <span class="chip-count">10</span></button>
+            <button type="button" class="chip" data-filter="eggs" aria-pressed="false">Huevos <span class="chip-count">2</span></button>
+            <button type="button" class="chip" data-filter="honey" aria-pressed="false">Miel <span class="chip-count">2</span></button>
+            <button type="button" class="chip" data-filter="preserves" aria-pressed="false">Conservas y dulces <span class="chip-count">3</span></button>
+            <button type="button" class="chip" data-filter="meat" aria-pressed="false">Cajas de carne <span class="chip-count">3</span></button>
+          </div>
+          <div class="toolbar-end">
+            <p class="result-count" data-result-count aria-live="polite">Mostrando 20 productos</p>
+            <div class="sort-field">
+              <label for="sort">Ordenar</label>
+              <select class="form-select" id="sort" data-sort>
+                <option value="featured">Destacados</option>
+                <option value="low">Precio: menor a mayor</option>
+                <option value="high">Precio: mayor a menor</option>
+                <option value="name">Nombre: A a Z</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <ul class="product-grid" data-product-grid>
+            <li class="product-card" data-product data-cat="veg">
+              <div class="product-media">
+                <span class="product-badge">Cosechado hoy</span><img src="img/box-veg.jpg" alt="Puerros, acelgas y remolachas presentados en un cajón de madera" width="600" height="480" decoding="async">
+              </div>
+              <div class="product-body">
+                <p class="product-cat">Verduras y frutas</p>
+                <h3 class="product-name">Bolsón de verduras de estación</h3>
+                <p class="product-desc">Ocho de las mejores variedades de la huerta esta semana. La mejor forma de probar nuestra producción antes de suscribirte a la caja semanal.</p>
+                <div class="product-foot">
+                  <p class="product-price">$12.000<span class="product-unit">por bolsón, aprox. 4 kg</span></p>
+                  <button type="button" class="btn-add" data-add="veg-bag" data-name="Bolsón de verduras de estación" data-price="12000" data-unit="por bolsón, aprox. 4 kg" data-img="img/box-veg.jpg" aria-label="Agregar Bolsón de verduras de estación al carrito"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg><span class="add-label">Agregar</span></button>
+                </div>
+              </div>
+            </li>
+            <li class="product-card" data-product data-cat="veg">
+              <div class="product-media">
+                <img src="img/p-carrots.jpg" alt="Zanahorias naranjas recién cosechadas" width="600" height="480" decoding="async">
+              </div>
+              <div class="product-body">
+                <p class="product-cat">Verduras y frutas</p>
+                <h3 class="product-name">Zanahorias de atado</h3>
+                <p class="product-desc">Zanahorias tipo Nantes recolectadas con sus hojas verdes frescas. Tiernas, crocantes y dulces.</p>
+                <div class="product-foot">
+                  <p class="product-price">$1.600<span class="product-unit">por atado</span></p>
+                  <button type="button" class="btn-add" data-add="carrots" data-name="Zanahorias de atado" data-price="1600" data-unit="por atado" data-img="img/p-carrots.jpg" aria-label="Agregar Zanahorias de atado al carrito"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg><span class="add-label">Agregar</span></button>
+                </div>
+              </div>
+            </li>
+            <li class="product-card" data-product data-cat="veg">
+              <div class="product-media">
+                <img src="img/p-potatoes.jpg" alt="Papas doradas en una bolsa de arpillera" width="600" height="480" decoding="async">
+              </div>
+              <div class="product-body">
+                <p class="product-cat">Verduras y frutas</p>
+                <h3 class="product-name">Papas blancas seleccionadas</h3>
+                <p class="product-desc">Papas versátiles y harinosas, ideales para hornear, puré o hervir. Sin lavar para mayor conservación.</p>
+                <div class="product-foot">
+                  <p class="product-price">$2.400<span class="product-unit">bolsa de 2,5 kg</span></p>
+                  <button type="button" class="btn-add" data-add="potatoes" data-name="Papas blancas seleccionadas" data-price="2400" data-unit="bolsa de 2,5 kg" data-img="img/p-potatoes.jpg" aria-label="Agregar Papas blancas seleccionadas al carrito"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg><span class="add-label">Agregar</span></button>
+                </div>
+              </div>
+            </li>
+            <li class="product-card" data-product data-cat="veg">
+              <div class="product-media">
+                <img src="img/p-squash.jpg" alt="Calabazas rayadas verdes y amarillas" width="600" height="480" decoding="async">
+              </div>
+              <div class="product-body">
+                <p class="product-cat">Verduras y frutas</p>
+                <h3 class="product-name">Calabazas Carnival</h3>
+                <p class="product-desc">Rayadas, de sabor dulce con notas de avellana. Tamaño ideal para asar enteras al horno con hierbas.</p>
+                <div class="product-foot">
+                  <p class="product-price">$2.200<span class="product-unit">cada una</span></p>
+                  <button type="button" class="btn-add" data-add="squash" data-name="Calabazas Carnival" data-price="2200" data-unit="cada una" data-img="img/p-squash.jpg" aria-label="Agregar Calabazas Carnival al carrito"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg><span class="add-label">Agregar</span></button>
+                </div>
+              </div>
+            </li>
+            <li class="product-card" data-product data-cat="veg">
+              <div class="product-media">
+                <img src="img/p-kale.jpg" alt="Primer plano de hojas verdes de kale rizado" width="600" height="480" decoding="async">
+              </div>
+              <div class="product-body">
+                <p class="product-cat">Verduras y frutas</p>
+                <h3 class="product-name">Kale rizado</h3>
+                <p class="product-desc">Recolectado hoja por hoja de nuestros bancales sin labranza. Gran durabilidad y alto valor nutricional.</p>
+                <div class="product-foot">
+                  <p class="product-price">$1.800<span class="product-unit">bolsa de 250 g</span></p>
+                  <button type="button" class="btn-add" data-add="kale" data-name="Kale rizado" data-price="1800" data-unit="bolsa de 250 g" data-img="img/p-kale.jpg" aria-label="Agregar Kale rizado al carrito"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg><span class="add-label">Agregar</span></button>
+                </div>
+              </div>
+            </li>
+            <li class="product-card" data-product data-cat="veg">
+              <div class="product-media">
+                <span class="product-badge">Últimos de la temporada</span><img src="img/p-tomatoes.jpg" alt="Tomates rojos maduros apilados" width="600" height="480" decoding="async">
+              </div>
+              <div class="product-body">
+                <p class="product-cat">Verduras y frutas</p>
+                <h3 class="product-name">Tomates de invernáculo</h3>
+                <p class="product-desc">Mezcla seleccionada de tomates cherry, perita y redondos madurados pacientemente en la planta.</p>
+                <div class="product-foot">
+                  <p class="product-price">$3.200<span class="product-unit">por 500 g</span></p>
+                  <button type="button" class="btn-add" data-add="tomatoes" data-name="Tomates de invernáculo" data-price="3200" data-unit="por 500 g" data-img="img/p-tomatoes.jpg" aria-label="Agregar Tomates de invernáculo al carrito"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg><span class="add-label">Agregar</span></button>
+                </div>
+              </div>
+            </li>
+            <li class="product-card" data-product data-cat="veg">
+              <div class="product-media">
+                <img src="img/p-leeks.jpg" alt="Puerros frescos recién desenterrados" width="600" height="480" decoding="async">
+              </div>
+              <div class="product-body">
+                <p class="product-cat">Verduras y frutas</p>
+                <h3 class="product-name">Puerros frescos</h3>
+                <p class="product-desc">Limpios y listos para cocinar. Los primeros puerros tiernos del otoño.</p>
+                <div class="product-foot">
+                  <p class="product-price">$2.000<span class="product-unit">atado de 3</span></p>
+                  <button type="button" class="btn-add" data-add="leeks" data-name="Puerros frescos" data-price="2000" data-unit="atado de 3" data-img="img/p-leeks.jpg" aria-label="Agregar Puerros frescos al carrito"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg><span class="add-label">Agregar</span></button>
+                </div>
+              </div>
+            </li>
+            <li class="product-card" data-product data-cat="veg">
+              <div class="product-media">
+                <img src="img/p-beetroot.jpg" alt="Remolachas rojas y doradas con sus tallos" width="600" height="480" decoding="async">
+              </div>
+              <div class="product-body">
+                <p class="product-cat">Verduras y frutas</p>
+                <h3 class="product-name">Remolachas surtidas</h3>
+                <p class="product-desc">Variedades rojas, doradas y rayadas Chioggia, entregadas con sus hojas frescas aptas para ensaladas o salteados.</p>
+                <div class="product-foot">
+                  <p class="product-price">$1.900<span class="product-unit">por atado</span></p>
+                  <button type="button" class="btn-add" data-add="beetroot" data-name="Remolachas surtidas" data-price="1900" data-unit="por atado" data-img="img/p-beetroot.jpg" aria-label="Agregar Remolachas surtidas al carrito"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg><span class="add-label">Agregar</span></button>
+                </div>
+              </div>
+            </li>
+            <li class="product-card" data-product data-cat="veg">
+              <div class="product-media">
+                <img src="img/p-garlic.jpg" alt="Cabezas de ajo blanco curadas" width="600" height="480" decoding="async">
+              </div>
+              <div class="product-body">
+                <p class="product-cat">Verduras y frutas</p>
+                <h3 class="product-name">Ajos seleccionados</h3>
+                <p class="product-desc">Ajo de cuello duro estacionado y secado en los techos del galpón desde el verano.</p>
+                <div class="product-foot">
+                  <p class="product-price">$2.500<span class="product-unit">3 cabezas</span></p>
+                  <button type="button" class="btn-add" data-add="garlic" data-name="Ajos seleccionados" data-price="2500" data-unit="3 cabezas" data-img="img/p-garlic.jpg" aria-label="Agregar Ajos seleccionados al carrito"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg><span class="add-label">Agregar</span></button>
+                </div>
+              </div>
+            </li>
+            <li class="product-card" data-product data-cat="veg">
+              <div class="product-media">
+                <img src="img/p-apples.jpg" alt="Manzanas rojas en un cajón de madera" width="600" height="480" decoding="async">
+              </div>
+              <div class="product-body">
+                <p class="product-cat">Verduras y frutas</p>
+                <h3 class="product-name">Manzanas crujientes</h3>
+                <p class="product-desc">Crocantes, jugosas y aromáticas, cosechadas en el monte frutal alto esta semana.</p>
+                <div class="product-foot">
+                  <p class="product-price">$3.000<span class="product-unit">bolsa de 1 kg</span></p>
+                  <button type="button" class="btn-add" data-add="apples" data-name="Manzanas crujientes" data-price="3000" data-unit="bolsa de 1 kg" data-img="img/p-apples.jpg" aria-label="Agregar Manzanas crujientes al carrito"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg><span class="add-label">Agregar</span></button>
+                </div>
+              </div>
+            </li>
+            <li class="product-card" data-product data-cat="eggs">
+              <div class="product-media">
+                <span class="product-badge">Puestos esta semana</span><img src="img/p-eggs.jpg" alt="Huevos frescos en un canasto de mimbre" width="600" height="480" decoding="async">
+              </div>
+              <div class="product-body">
+                <p class="product-cat">Huevos</p>
+                <h3 class="product-name">Huevos de campo pastoriles</h3>
+                <p class="product-desc">Tamaños surtidos de gallinas libres de jaula criadas sobre pasturas regenerativas, recolectados a diario.</p>
+                <div class="product-foot">
+                  <p class="product-price">$4.200<span class="product-unit">por docena</span></p>
+                  <button type="button" class="btn-add" data-add="eggs" data-name="Huevos de campo pastoriles" data-price="4200" data-unit="por docena" data-img="img/p-eggs.jpg" aria-label="Agregar Huevos de campo pastoriles al carrito"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg><span class="add-label">Agregar</span></button>
+                </div>
+              </div>
+            </li>
+            <li class="product-card" data-product data-cat="eggs">
+              <div class="product-media">
+                <img src="img/p-duck-eggs.jpg" alt="Huevos claros de pato en un nido de paja" width="600" height="480" decoding="async">
+              </div>
+              <div class="product-body">
+                <p class="product-cat">Huevos</p>
+                <h3 class="product-name">Huevos de pato</h3>
+                <p class="product-desc">Yemas cremosas y consistentes ideales para repostería casera de alta calidad.</p>
+                <div class="product-foot">
+                  <p class="product-price">$3.000<span class="product-unit">media docena</span></p>
+                  <button type="button" class="btn-add" data-add="duck-eggs" data-name="Huevos de pato" data-price="3000" data-unit="media docena" data-img="img/p-duck-eggs.jpg" aria-label="Agregar Huevos de pato al carrito"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg><span class="add-label">Agregar</span></button>
+                </div>
+              </div>
+            </li>
+            <li class="product-card" data-product data-cat="honey">
+              <div class="product-media">
+                <img src="img/p-honey.jpg" alt="Frascos de miel dorada en una repisa" width="600" height="480" decoding="async">
+              </div>
+              <div class="product-body">
+                <p class="product-cat">Miel</p>
+                <h3 class="product-name">Miel de flores silvestres</h3>
+                <p class="product-desc">Miel pura de monte frutal y praderas nativas, extraída en frío de nuestras colmenas.</p>
+                <div class="product-foot">
+                  <p class="product-price">$7.500<span class="product-unit">frasco de 340 g</span></p>
+                  <button type="button" class="btn-add" data-add="honey" data-name="Miel de flores silvestres" data-price="7500" data-unit="frasco de 340 g" data-img="img/p-honey.jpg" aria-label="Agregar Miel de flores silvestres al carrito"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg><span class="add-label">Agregar</span></button>
+                </div>
+              </div>
+            </li>
+            <li class="product-card" data-product data-cat="honey">
+              <div class="product-media">
+                <span class="product-badge">Edición limitada</span><img src="img/p-honeycomb.jpg" alt="Cuadro de panal operculado levantado de una colmena" width="600" height="480" decoding="async">
+              </div>
+              <div class="product-body">
+                <p class="product-cat">Miel</p>
+                <h3 class="product-name">Panal de miel en corte</h3>
+                <p class="product-desc">Panal de cera virgen cortado directamente del cuadro con toda la miel intacta. Muy pocas unidades por año.</p>
+                <div class="product-foot">
+                  <p class="product-price">$9.000<span class="product-unit">caja de 200 g</span></p>
+                  <button type="button" class="btn-add" data-add="comb" data-name="Panal de miel en corte" data-price="9000" data-unit="caja de 200 g" data-img="img/p-honeycomb.jpg" aria-label="Agregar Panal de miel en corte al carrito"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg><span class="add-label">Agregar</span></button>
+                </div>
+              </div>
+            </li>
+            <li class="product-card" data-product data-cat="preserves">
+              <div class="product-media">
+                <div class="jar-scene" role="img" aria-label="Frasco de dulce de frutilla y ruibarbo con tapa decorativa roja">
+                  <div class="jar jar-red"><span class="jar-cloth"></span><span class="jar-body"></span><span class="jar-label"><span class="jar-label-top">Vivero Propio</span><span class="jar-label-name">Frutilla &amp; Ruibarbo</span><span class="jar-label-sub">dulce &middot; 340g</span></span></div>
+                </div>
+              </div>
+              <div class="product-body">
+                <p class="product-cat">Conservas y dulces</p>
+                <h3 class="product-name">Dulce de frutilla y ruibarbo</h3>
+                <p class="product-desc">Elaborado en pequeñas tandas en la cocina del vivero con fruta cosechada en nuestros campos.</p>
+                <div class="product-foot">
+                  <p class="product-price">$4.500<span class="product-unit">frasco de 340 g</span></p>
+                  <button type="button" class="btn-add" data-add="jam" data-name="Dulce de frutilla y ruibarbo" data-price="4500" data-unit="frasco de 340 g" data-img="" aria-label="Agregar Dulce de frutilla y ruibarbo al carrito"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg><span class="add-label">Agregar</span></button>
+                </div>
+              </div>
+            </li>
+            <li class="product-card" data-product data-cat="preserves">
+              <div class="product-media">
+                <div class="jar-scene" role="img" aria-label="Frasco de chutney de tomate verde con tapa a cuadros verdes">
+                  <div class="jar jar-olive"><span class="jar-cloth"></span><span class="jar-body"></span><span class="jar-label"><span class="jar-label-top">Vivero Propio</span><span class="jar-label-name">Tomate Verde</span><span class="jar-label-sub">chutney &middot; 300g</span></span></div>
+                </div>
+              </div>
+              <div class="product-body">
+                <p class="product-cat">Conservas y dulces</p>
+                <h3 class="product-name">Chutney de tomates verdes</h3>
+                <p class="product-desc">Tomates verdes de final de temporada cocidos pacientemente con manzanas criollas, cebollas y especias.</p>
+                <div class="product-foot">
+                  <p class="product-price">$4.800<span class="product-unit">frasco de 300 g</span></p>
+                  <button type="button" class="btn-add" data-add="chutney" data-name="Chutney de tomates verdes" data-price="4800" data-unit="frasco de 300 g" data-img="" aria-label="Agregar Chutney de tomates verdes al carrito"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg><span class="add-label">Agregar</span></button>
+                </div>
+              </div>
+            </li>
+            <li class="product-card" data-product data-cat="preserves">
+              <div class="product-media">
+                <span class="product-badge">Nueva tanda</span><div class="jar-scene" role="img" aria-label="Frasco de jalea de moras silvestres con tapa tradicional">
+                  <div class="jar jar-plum"><span class="jar-cloth"></span><span class="jar-body"></span><span class="jar-label"><span class="jar-label-top">Vivero Propio</span><span class="jar-label-name">Jalea de Moras</span><span class="jar-label-sub">jalea &middot; 340g</span></span></div>
+                </div>
+              </div>
+              <div class="product-body">
+                <p class="product-cat">Conservas y dulces</p>
+                <h3 class="product-name">Jalea de moras silvestres</h3>
+                <p class="product-desc">Moras de los cercos biológicos y manzanas verdes, filtradas pacientemente toda la noche para lograr brillo y pureza.</p>
+                <div class="product-foot">
+                  <p class="product-price">$4.500<span class="product-unit">frasco de 340 g</span></p>
+                  <button type="button" class="btn-add" data-add="jelly" data-name="Jalea de moras silvestres" data-price="4500" data-unit="frasco de 340 g" data-img="" aria-label="Agregar Jalea de moras silvestres al carrito"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg><span class="add-label">Agregar</span></button>
+                </div>
+              </div>
+            </li>
+            <li class="product-card" data-product data-cat="meat">
+              <div class="product-media">
+                <span class="product-badge is-pre">Próxima entrega 10 Oct</span><img src="img/p-beef.jpg" alt="Ganado vacuno sobre pasturas verdes" width="600" height="480" decoding="async">
+              </div>
+              <div class="product-body">
+                <p class="product-cat">Cajas de carne</p>
+                <h3 class="product-name">Caja de carne vacuna pastoril</h3>
+                <p class="product-desc">Carne 100% pastura natural: bifes angostos, picada especial, cortes para estofado y asado, rotulados y congelados al vacío.</p>
+                <div class="product-foot">
+                  <p class="product-price">$65.000<span class="product-unit">caja de 5 kg</span></p>
+                  <button type="button" class="btn-add" data-add="beef" data-name="Caja de carne vacuna pastoril" data-price="65000" data-unit="caja de 5 kg" data-img="img/p-beef.jpg" aria-label="Agregar Caja de carne vacuna pastoril al carrito"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg><span class="add-label">Agregar</span></button>
+                </div>
+              </div>
+            </li>
+            <li class="product-card" data-product data-cat="meat">
+              <div class="product-media">
+                <span class="product-badge is-pre">Preventa</span><img src="img/p-lamb.jpg" alt="Ovejas pastando en la pradera al atardecer" width="600" height="480" decoding="async">
+              </div>
+              <div class="product-body">
+                <p class="product-cat">Cajas de carne</p>
+                <h3 class="product-name">Caja de cordero de pastura</h3>
+                <p class="product-desc">Medio cordero criado sobre pasturas naturales: pierna, paleta, costillitas y carne trozada lista para cocinar.</p>
+                <div class="product-foot">
+                  <p class="product-price">$58.000<span class="product-unit">caja de 4,5 kg</span></p>
+                  <button type="button" class="btn-add" data-add="lamb" data-name="Caja de cordero de pastura" data-price="58000" data-unit="caja de 4,5 kg" data-img="img/p-lamb.jpg" aria-label="Agregar Caja de cordero de pastura al carrito"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg><span class="add-label">Agregar</span></button>
+                </div>
+              </div>
+            </li>
+            <li class="product-card" data-product data-cat="meat">
+              <div class="product-media">
+                <img src="img/p-sausages.jpg" alt="Salchichas artesanales frescas sobre una tabla" width="600" height="480" decoding="async">
+              </div>
+              <div class="product-body">
+                <p class="product-cat">Cajas de carne</p>
+                <h3 class="product-name">Salchichas artesanales de cerdo y salvia</h3>
+                <p class="product-desc">Elaboradas artesanalmente con cerdo de campo, salvia de la huerta y pimienta suave.</p>
+                <div class="product-foot">
+                  <p class="product-price">$6.200<span class="product-unit">paquete de 6</span></p>
+                  <button type="button" class="btn-add" data-add="sausages" data-name="Salchichas artesanales de cerdo y salvia" data-price="6200" data-unit="paquete de 6" data-img="img/p-sausages.jpg" aria-label="Agregar Salchichas artesanales de cerdo y salvia al carrito"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg><span class="add-label">Agregar</span></button>
+                </div>
+              </div>
+            </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============================ RETIRO Y ENVÍOS ============================ -->
+    <section class="section delivery" id="delivery" aria-labelledby="delivery-title">
+      <div class="container">
+        <div class="row g-4 align-items-end section-head">
+          <div class="col-lg-7">
+            <p class="eyebrow"><svg class="ico" aria-hidden="true"><use href="#i-truck"/></svg>Retiro y envíos</p>
+            <h2 class="section-title" id="delivery-title">Retirá por el vivero o te lo llevamos a casa</h2>
+          </div>
+          <div class="col-lg-5">
+            <p class="section-lead">Nuestra camioneta realiza repartos dos veces por semana. Además podés retirar sin costo por la tienda de campo con tu pedido listo en cámara fría.</p>
+          </div>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-4">
+            <div class="delivery-card">
+              <h3><svg class="ico" aria-hidden="true"><use href="#i-barn"/></svg>Retiro sin cargo</h3>
+              <ul>
+                <li>En cualquier horario de apertura de la tienda, desde las 10 hs</li>
+                <li>Hacé tu pedido antes de las 20 hs para retirar al día siguiente</li>
+                <li>Estacioná en el predio; tu pedido te espera rotulado en la cámara de frío</li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="delivery-card">
+              <h3><svg class="ico" aria-hidden="true"><use href="#i-truck"/></svg>Envíos a domicilio</h3>
+              <ul>
+                <li>Repartos Martes y Viernes, de 9 a 17 hs</li>
+                <li>$3.500, o gratis en compras a partir de $45.000</li>
+                <li>Compra mínima $20.000; la carne viaja en conservadoras térmicas</li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="delivery-card is-dark">
+              <h3><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>¿Llegamos a tu zona?</h3>
+              <form data-postcode-check novalidate>
+                <label class="form-label text-white" for="pc-check">Tu código postal o localidad</label>
+                <div class="postcode-form">
+                  <input class="form-control" type="text" id="pc-check" name="postcode" autocomplete="postal-code" placeholder="ej: 1425 o CABA">
+                  <button type="submit" class="btn btn-straw">Verificar</button>
+                </div>
+                <p class="postcode-result" data-postcode-result aria-live="polite"></p>
+              </form>
+              <p class="mb-0 mt-3">Nuestras zonas de reparto habituales incluyen:</p>
+              <ul class="zone-list">
+                <li>CABA</li><li>Zona Norte</li><li>Martínez</li><li>Olivos</li><li>San Isidro</li><li>Tigre</li><li>Vicente López</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ LLAMADO A LA ACCIÓN ============================ -->
+    <section class="cta-band cta-cream" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta-card">
+          <div>
+            <h2 id="cta-title">¿Querés verduras frescas todas las semanas?</h2>
+            <p>Una suscripción de caja de campo te lleva lo más fresco de la huerta a tu mesa cada jueves, desde $16.500 por caja. Pausá o cambiá cuando quieras.</p>
+          </div>
+          <a class="btn btn-straw btn-lg" href="index.html#boxes">Armar mi caja de verduras</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================ PIE DE PÁGINA ============================ -->
+  <footer class="site-footer">
+    <div class="footer-edge" aria-hidden="true"></div>
+    <div class="container">
+      <div class="row g-4 g-lg-5 footer-top">
+        <div class="col-lg-4">
+          <a class="brand brand-light" href="index.html" aria-label="Vivero Propio, inicio">
+            <svg class="brand-mark" aria-hidden="true"><use href="#logo"/></svg>
+            <span class="brand-text">
+              <span class="brand-name">Vivero Propio</span>
+              <span class="brand-sub">Campo y Granja Agroecológica</span>
+            </span>
+          </a>
+          <p class="footer-blurb">Un vivero y granja familiar que cultiva verduras, frutas, plantas y alimentos agroecológicos sobre 60 hectáreas de suelo vivo. Tienda de campo, cajas semanales y cosecha propia de junio a octubre.</p>
+          <ul class="social-list">
+            <li><a href="#" aria-label="Vivero Propio en Instagram"><svg class="ico" aria-hidden="true"><use href="#i-ig"/></svg></a></li>
+            <li><a href="#" aria-label="Vivero Propio en Facebook"><svg class="ico" aria-hidden="true"><use href="#i-fb"/></svg></a></li>
+            <li><a href="#" aria-label="Vivero Propio en YouTube"><svg class="ico" aria-hidden="true"><use href="#i-yt"/></svg></a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-2">
+          <h2 class="footer-title">Explorar</h2>
+          <ul class="footer-links">
+            <li><a href="index.html#season">De estación ahora</a></li>
+            <li><a href="index.html#boxes">Cajas de verduras</a></li>
+            <li><a href="index.html#pyo">Cosechá vos mismo</a></li>
+            <li><a href="index.html#events">Eventos campestres</a></li>
+            <li><a href="shop.html">Tienda online</a></li>
+            <li><a href="visit.html#faq">Preguntas frecuentes</a></li>
+          </ul>
+        </div>
+
+        <div class="col-12 col-md-4 col-lg-3 order-last order-md-0">
+          <h2 class="footer-title">Horarios de la tienda</h2>
+          <ul class="hours-list" data-hours data-tz="America/Argentina/Buenos_Aires">
+            <li data-day="1" data-open="" data-close=""><span>Lunes</span><span>Cerrado</span></li>
+            <li data-day="2" data-open="08:30" data-close="18:00"><span>Martes</span><span>08:30 a 18:00 hs</span></li>
+            <li data-day="3" data-open="08:30" data-close="18:00"><span>Miércoles</span><span>08:30 a 18:00 hs</span></li>
+            <li data-day="4" data-open="08:30" data-close="18:00"><span>Jueves</span><span>08:30 a 18:00 hs</span></li>
+            <li data-day="5" data-open="08:30" data-close="18:00"><span>Viernes</span><span>08:30 a 18:00 hs</span></li>
+            <li data-day="6" data-open="08:00" data-close="18:00"><span>Sábado</span><span>08:00 a 18:00 hs</span></li>
+            <li data-day="0" data-open="09:00" data-close="16:00"><span>Domingo</span><span>09:00 a 16:00 hs</span></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-3">
+          <h2 class="footer-title">Ubicación</h2>
+          <address class="footer-address">
+            Vivero Propio, Camino Rural Km 4<br>
+            Provincia de Buenos Aires, Argentina
+          </address>
+          <ul class="footer-contact">
+            <li><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><a href="tel:+541145550180">(011) 4555-0180</a></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg><a href="mailto:contacto@viveropropio.com.ar">contacto@viveropropio.com.ar</a></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg><a href="visit.html#directions">Cómo llegar y estacionamiento</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; Vivero Propio. Cultivado, cosechado y envasado en nuestra tierra.</p>
+        <p>Plantilla adaptada para <a href="#">Vivero Propio</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================ CARRITO LATERAL ============================ -->
+  <div class="offcanvas offcanvas-end cart-drawer" tabindex="-1" id="basket" aria-labelledby="basket-title" data-mode="collect">
+    <div class="offcanvas-header">
+      <h2 class="offcanvas-title" id="basket-title"><svg class="ico" aria-hidden="true"><use href="#i-basket"/></svg>Tu carrito</h2>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Cerrar carrito"></button>
+    </div>
+    <div class="offcanvas-body">
+      <div class="cart-empty" data-cart-empty>
+        <svg class="ico" aria-hidden="true"><use href="#i-basket"/></svg>
+        <h3>Tu carrito está vacío</h3>
+        <p>Agregá productos de las estanterías. Quedarán guardados en este dispositivo para que los encuentres cuando vuelvas.</p>
+        <button type="button" class="btn btn-green" data-bs-dismiss="offcanvas">Explorar la tienda</button>
+      </div>
+
+      <div class="cart-body" data-cart-body hidden>
+        <ul class="cart-items" data-cart-items></ul>
+
+        <p class="fulfil-title">¿Cómo preferís recibir tu pedido?</p>
+        <fieldset class="fulfil-toggle">
+          <legend class="visually-hidden">Retiro o entrega a domicilio</legend>
+          <input type="radio" name="fulfil" id="fulfil-collect" value="collect" checked>
+          <label class="fulfil-option" for="fulfil-collect"><strong><svg class="ico" aria-hidden="true"><use href="#i-barn"/></svg>Retiro</strong><span>Sin cargo, en la tienda del vivero</span></label>
+          <input type="radio" name="fulfil" id="fulfil-deliver" value="deliver">
+          <label class="fulfil-option" for="fulfil-deliver"><strong><svg class="ico" aria-hidden="true"><use href="#i-truck"/></svg>Envío</strong><span>$3.500, gratis superando $45.000</span></label>
+        </fieldset>
+
+        <div class="fulfil-panel" data-for="collect">
+          <label class="form-label" for="collect-slot">Día y horario de retiro</label>
+          <select class="form-select" id="collect-slot" data-collect-slot></select>
+        </div>
+        <div class="fulfil-panel" data-for="deliver">
+          <label class="form-label" for="deliver-postcode">Código postal de entrega</label>
+          <div class="deliver-check" data-deliver-check>
+            <input class="form-control" type="text" id="deliver-postcode" autocomplete="postal-code" placeholder="ej: 1425 o CABA" data-deliver-postcode>
+            <button type="button" class="btn btn-outline-green">Verificar</button>
+          </div>
+          <p class="postcode-result" data-deliver-result aria-live="polite"></p>
+          <div class="free-meter" data-free-meter>
+            <div class="meter-track"><div class="meter-fill"></div></div>
+            <p class="meter-note"></p>
+          </div>
+        </div>
+
+        <dl class="cart-totals">
+          <div><dt>Subtotal</dt><dd data-cart-subtotal>$0</dd></div>
+          <div><dt>Retiro o envío</dt><dd data-cart-fee>Gratis</dd></div>
+          <div class="total-row"><dt>Total</dt><dd data-cart-total>$0</dd></div>
+        </dl>
+        <button type="button" class="btn btn-green btn-lg w-100" data-checkout>Confirmar pedido</button>
+        <p class="checkout-error" data-checkout-error role="alert"></p>
+        <p class="cart-note">Abonás con tarjeta o efectivo al momento de recibir o retirar tu pedido.</p>
+      </div>
+
+      <div class="cart-success" data-cart-success role="status" hidden></div>
+    </div>
+  </div>
+  <p class="visually-hidden" data-cart-live aria-live="polite"></p>
+
+  <script src="js/vendor/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <script>document.documentElement.classList.add('js')</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vivero Propio &mdash; Tienda de Campo, Cajas de Verduras &amp; Cosechá Vos Mismo</title>
+  <meta name="description" content="Vivero Propio es una granja y vivero familiar agroecológico con tienda de campo, suscripción semanal de verduras de estación y cosecha abierta al público de junio a octubre.">
+  <meta name="theme-color" content="#1f4a33">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="logo" viewBox="0 0 48 48">
+      <clipPath id="logo-clip"><circle cx="24" cy="24" r="23"/></clipPath>
+      <g clip-path="url(#logo-clip)">
+        <rect width="48" height="48" style="fill:var(--green-800)"/>
+        <circle cx="24" cy="27" r="9.5" style="fill:var(--straw)"/>
+        <rect y="27" width="48" height="21" style="fill:var(--soil)"/>
+        <path d="M24 27 1 48M24 27 12 48M24 27v21M24 27l12 21M24 27l23 21" style="fill:none;stroke:var(--straw);stroke-width:1.8;opacity:.6"/>
+      </g>
+      <circle cx="24" cy="24" r="22.2" style="fill:none;stroke:var(--straw);stroke-width:1.4;opacity:.5"/>
+    </symbol>
+    <symbol id="i-root" viewBox="0 0 24 24"><path d="M16.2 7.8c-3.4-1.6-7.3.9-9.2 4.9L3.6 20.4l7.7-3.4c4-1.9 6.5-5.8 4.9-9.2z"/><path d="M8.3 13.4l1.9 1.9M11 10.6l1.6 1.6"/><path d="M16.2 7.8 20 4M16.2 7.8 15.3 3M16.2 7.8 21 8.7"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19C5 10 11 4 20 4c0 9-6 15-15 15z"/><path d="M5 19 14.5 9.5M10 14.2H7M13 11.2V8.4"/></symbol>
+    <symbol id="i-apple" viewBox="0 0 24 24"><path d="M12 7.2c-1.6-1-5-1.4-6.4 1.5-1.5 3-.6 8.3 2.4 10.8 1.5 1.2 2.8.8 4 .3 1.2.5 2.5.9 4-.3 3-2.5 3.9-7.8 2.4-10.8-1.4-2.9-4.8-2.5-6.4-1.5z"/><path d="M12 7.2c0-2 .5-3.4 1.8-4.4"/><path d="M12.8 5c1.4-1.7 3.4-2 4.9-1.6-.5 1.8-2.4 2.6-4.9 1.6z"/></symbol>
+    <symbol id="i-berry" viewBox="0 0 24 24"><path d="M12 7.5c-4 0-7 1.9-7 4.8 0 4 4 7.9 7 8.9 3-1 7-4.9 7-8.9 0-2.9-3-4.8-7-4.8z"/><path d="M8.6 4.5 12 7.5l3.4-3M12 7.5V3"/><path d="M9.2 11.5h.01M14.8 11.5h.01M12 14.2h.01M9.8 16.8h.01M14.2 16.8h.01"/></symbol>
+    <symbol id="i-squash" viewBox="0 0 24 24"><path d="M12 7.5c-5 0-8.2 2.5-8.2 6.4S7 20.4 12 20.4s8.2-2.6 8.2-6.5S17 7.5 12 7.5z"/><path d="M12 7.5c-2.2 2.1-2.6 10.7 0 12.9M12 7.5c2.2 2.1 2.6 10.7 0 12.9"/><path d="M12 7.5c0-2 1-3.5 2.6-4.1"/></symbol>
+    <symbol id="i-pod" viewBox="0 0 24 24"><path d="M4 19C6 10.5 12 5 20 4c0 7.4-5.2 13.3-16 15z"/><circle cx="9.2" cy="14.3" r="1.5"/><circle cx="12.6" cy="11.2" r="1.5"/><circle cx="16" cy="8.2" r="1.5"/></symbol>
+    <symbol id="i-allium" viewBox="0 0 24 24"><path d="M12 3.5c-1 3.2-7 6.2-7 11.2 0 3.3 3.1 5.3 7 5.3s7-2 7-5.3c0-5-6-8-7-11.2z"/><path d="M12 20v1.6M9.8 20.2l-.6 1.4M14.2 20.2l.6 1.4M12 8v6"/></symbol>
+    <symbol id="i-corn" viewBox="0 0 24 24"><path d="M12 3c-2.8 0-4 4-4 8.2S9.2 19.6 12 21c2.8-1.4 4-5.6 4-9.8S14.8 3 12 3z"/><path d="M8.3 8.5h7.4M8 12.2h8M8.6 16h6.8M12 3.5V20.5"/><path d="M8 12c-2.8 1-3.8 4-3 8.4M16 12c2.8 1 3.8 4 3 8.4"/></symbol>
+    <symbol id="i-tomato" viewBox="0 0 24 24"><circle cx="12" cy="13.6" r="7"/><path d="M8.6 7.2 12 8.8l3.4-1.6M12 8.8V4.2"/></symbol>
+    <symbol id="i-stalk" viewBox="0 0 24 24"><path d="M8 21V9.5M12 21V5.5M16 21V10.5"/><path d="M8 9.5 6.6 7.4M8 9.5l1.4-2.1M12 5.5l-1.4-2.1M12 5.5l1.4-2.1M16 10.5l-1.4-2.1M16 10.5l1.4-2.1"/></symbol>
+    <symbol id="i-sprout" viewBox="0 0 24 24"><path d="M12 21v-9"/><path d="M12 12C12 8 9 6 4.8 6c0 4 3 6 7.2 6z"/><path d="M12 10.2c0-3.6 2.6-6.2 7.2-6.2 0 4-3 6.2-7.2 6.2z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.2V12l3.2 2"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M21 16.4v2.7a1.8 1.8 0 0 1-2 1.8 17.8 17.8 0 0 1-7.8-2.8 17.5 17.5 0 0 1-5.4-5.4A17.8 17.8 0 0 1 3 4.9 1.8 1.8 0 0 1 4.8 3h2.7a1.8 1.8 0 0 1 1.8 1.5c.1.9.3 1.7.6 2.5a1.8 1.8 0 0 1-.4 1.9L8.3 10.1a14.4 14.4 0 0 0 5.4 5.4l1.2-1.2a1.8 1.8 0 0 1 1.9-.4c.8.3 1.6.5 2.5.6a1.8 1.8 0 0 1 1.7 1.9z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></symbol>
+    <symbol id="i-basket" viewBox="0 0 24 24"><path d="M3 10h18l-1.6 8.4A2 2 0 0 1 17.4 20H6.6a2 2 0 0 1-2-1.6L3 10z"/><path d="M8 10l3-6M16 10l-3-6M9 14v3M12 14v3M15 14v3"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-chev-l" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+    <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6.5h11v9.5H3zM14 9.5h3.8l3.2 3.2V16h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></symbol>
+    <symbol id="i-barn" viewBox="0 0 24 24"><path d="M3.5 10.5 12 4l8.5 6.5V20h-17z"/><path d="M9 20v-6h6v6M9 14l6 6M15 14l-6 6M10.5 9h3"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-dog" viewBox="0 0 24 24"><path d="M8 5.5 4.8 4 3.6 9.3l2.2 1.8V15a6.2 6.2 0 0 0 12.4 0v-3.9l2.2-1.8L19.2 4 16 5.5"/><path d="M8 5.5A8.5 8.5 0 0 1 12 4.6c1.4 0 2.7.3 4 .9"/><path d="M10 11.2h.01M14 11.2h.01M10.8 15h2.4L12 16.4z"/></symbol>
+    <symbol id="i-access" viewBox="0 0 24 24"><circle cx="11" cy="4.5" r="1.8"/><path d="M11 7.5V13h5l2.2 5"/><path d="M11 10h4.5"/><path d="M8 11.2a5.2 5.2 0 1 0 7.4 6.6"/></symbol>
+    <symbol id="i-car" viewBox="0 0 24 24"><path d="M4 16v-4.2L6.3 7h11.4l2.3 4.8V16H4z"/><path d="M4 12h16"/><circle cx="7.6" cy="16.4" r="1.8"/><circle cx="16.4" cy="16.4" r="1.8"/></symbol>
+    <symbol id="i-bus" viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="14" rx="2.2"/><path d="M5 10.5h14M8 17.5V20M16 17.5V20"/><path d="M8.5 14h.01M15.5 14h.01"/></symbol>
+    <symbol id="i-bike" viewBox="0 0 24 24"><circle cx="6" cy="16" r="3.6"/><circle cx="18" cy="16" r="3.6"/><path d="M6 16l3.6-6.8h6.2L18 16M9.6 9.2 8.4 6.5H6.6M12 16l3.8-6.8M14.4 6.5h2.2"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
+    <symbol id="i-egg" viewBox="0 0 24 24"><path d="M12 3c-3.5 0-6.5 6-6.5 10.5a6.5 6.5 0 0 0 13 0C18.5 9 15.5 3 12 3z"/></symbol>
+    <symbol id="i-jar" viewBox="0 0 24 24"><path d="M7.2 3.8h9.6v3H7.2z"/><path d="M6.6 6.8h10.8l.6 2.2v9.5a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V9z"/><path d="M8.6 11.5h6.8v4.2H8.6z"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 11v5.2M12 7.8h.01"/></symbol>
+    <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z"/><path d="M14.5 7.5v2M14.5 11v2M14.5 14.5v2"/></symbol>
+    <symbol id="i-tractor" viewBox="0 0 24 24"><circle cx="7" cy="16" r="4"/><circle cx="18.2" cy="17.6" r="2.4"/><path d="M5 12V6h6.5l1.8 6H19v3.6"/><path d="M11.5 6v6H5M3 6h10"/></symbol>
+    <symbol id="i-parking" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M10 16.5v-9h3.2a2.7 2.7 0 0 1 0 5.4H10"/></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/></symbol>
+    <symbol id="i-fb" viewBox="0 0 24 24"><path d="M14 21v-7h2.6l.4-3H14V9.4c0-.9.3-1.5 1.6-1.5H17V5.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9V11H8.4v3H11v7"/></symbol>
+    <symbol id="i-yt" viewBox="0 0 24 24"><rect x="2.8" y="5.5" width="18.4" height="13" rx="4"/><path d="M10.2 9.2v5.6l4.8-2.8z"/></symbol>
+  </svg>
+  <a class="skip-link" href="#main">Saltar al contenido principal</a>
+
+  <!-- ============================ BARRA SUPERIOR ============================ -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <p class="topbar-status" data-open-status>
+        <span class="status-dot" aria-hidden="true"></span>
+        <span class="status-text">Tienda abierta de martes a domingo</span>
+      </p>
+      <p class="topbar-note">
+        <svg class="ico" aria-hidden="true"><use href="#i-sprout"/></svg>
+        Cosechá vos mismo: todos los días de 9 a 17 hs (último ingreso 16 hs)
+      </p>
+      <a class="topbar-phone" href="tel:+541145550180">
+        <svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>(011) 4555-0180
+      </a>
+    </div>
+  </div>
+
+  <!-- ============================ ENCABEZADO ============================ -->
+  <header class="site-header" data-sticky-header>
+    <nav class="navbar navbar-expand-lg" aria-label="Navegación principal">
+      <div class="container">
+        <a class="brand" href="index.html" aria-label="Vivero Propio, inicio">
+          <svg class="brand-mark" aria-hidden="true"><use href="#logo"/></svg>
+          <span class="brand-text">
+            <span class="brand-name">Vivero Propio</span>
+            <span class="brand-sub">Tienda de campo &middot; Cajas de verduras &middot; Cosechá vos mismo</span>
+          </span>
+        </a>
+
+        <div class="header-actions">
+          <a class="cart-btn" href="shop.html#basket" data-cart-link aria-label="Carrito, 0 productos">
+            <svg class="ico" aria-hidden="true"><use href="#i-basket"/></svg><span class="cart-count is-empty" data-cart-count>0</span>
+          </a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#main-nav" aria-controls="main-nav" aria-expanded="false" aria-label="Abrir menú">
+            <span class="toggler-bar"></span>
+            <span class="toggler-bar"></span>
+            <span class="toggler-bar"></span>
+          </button>
+        </div>
+
+        <div class="collapse navbar-collapse" id="main-nav">
+          <ul class="navbar-nav">
+            <li class="nav-item"><a class="nav-link" href="#season" data-spy="season">De estación</a></li>
+            <li class="nav-item"><a class="nav-link" href="#boxes" data-spy="boxes">Cajas de verduras</a></li>
+            <li class="nav-item"><a class="nav-link" href="#pyo" data-spy="pyo">Cosechá vos mismo</a></li>
+            <li class="nav-item"><a class="nav-link" href="#events" data-spy="events">Eventos</a></li>
+            <li class="nav-item"><a class="nav-link" href="shop.html">Tienda</a></li>
+            <li class="nav-item"><a class="nav-link" href="visit.html">Visitanos</a></li>
+          </ul>
+          <a class="btn btn-straw nav-cta" href="#boxes">Pedí tu caja</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- ============================ HERO ============================ -->
+    <section class="hero" id="top" data-hero data-season="autumn">
+      <div class="container">
+        <div class="row align-items-center gy-5 gx-lg-5">
+          <div class="col-lg-6 hero-copy">
+            <p class="hero-season">
+              <svg class="ico" aria-hidden="true"><use href="#i-leaf"/></svg>
+              <span><span data-season-name>Otoño</span> en Vivero Propio</span>
+              <span class="hero-season-sep" aria-hidden="true">&middot;</span>
+              <span data-week-label>Semana del Lunes 21 de Septiembre</span>
+            </p>
+            <h1 class="hero-title">Cultivado en la tierra de <span class="nowrap">Vivero Propio, cosechado</span> <span class="hand-underline">esta mañana.<svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 15C58 8 136 5 198 8c40 2 72 4 98 1"/><path d="M42 20c64-5 150-6 226-3"/></svg></span></h1>
+            <p class="hero-lead">Somos una granja y vivero familiar agroecológico. Armá tu canasta en nuestra tienda de campo, recibí una caja de verduras frescas en tu puerta cada jueves o vení a cosechar directamente de las huertas.</p>
+            <div class="hero-actions">
+              <a class="btn btn-green btn-lg" href="#boxes">Empezá con tu caja</a>
+              <a class="btn btn-outline-green btn-lg" href="shop.html">Explorá la tienda</a>
+            </div>
+            <div class="hero-picking">
+              <p class="hero-picking-label">
+                <svg class="hand-arrow" viewBox="0 0 60 40" aria-hidden="true"><path d="M3 6c14 1 30 8 40 24"/><path d="M34 27l9 4 2-10"/></svg>
+                Lo mejor este mes
+              </p>
+              <ul class="hero-picking-list" data-hero-picking>
+                <li>Manzanas</li>
+                <li>Moras</li>
+                <li>Ciruelas</li>
+                <li>Choclos</li>
+                <li>Frambuesas de otoño</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="hero-collage">
+              <figure class="hero-main">
+                <img src="img/hero-field.jpg" alt="Largas hileras de cultivos que se extienden hacia suaves colinas a la luz del atardecer" width="960" height="720" fetchpriority="high">
+              </figure>
+              <figure class="hero-round">
+                <img src="img/hero-eggs.jpg" alt="Tres huevos de campo frescos en un nido de paja" width="520" height="520">
+              </figure>
+              <div class="hero-stamp" aria-hidden="true">
+                <svg viewBox="0 0 140 140">
+                  <defs><path id="stamp-path" d="M70 70m-51 0a51 51 0 1 1 102 0a51 51 0 1 1-102 0"/></defs>
+                  <circle class="stamp-bg" cx="70" cy="70" r="67"/>
+                  <circle class="stamp-ring" cx="70" cy="70" r="36"/>
+                  <text class="stamp-text"><textPath href="#stamp-path" textLength="318">Tienda de campo &#8226; Cajas de verduras &#8226; Cosechá vos mismo &#8226;</textPath></text>
+                  <g class="stamp-icon" transform="translate(52 52) scale(1.5)"><path d="M12 21v-9"/><path d="M12 12C12 8 9 6 4.8 6c0 4 3 6 7.2 6z"/><path d="M12 10.2c0-3.6 2.6-6.2 7.2-6.2 0 4-3 6.2-7.2 6.2z"/></g>
+                </svg>
+              </div>
+              <div class="hero-note">
+                <svg class="ico" aria-hidden="true"><use href="#i-egg"/></svg>
+                <p><strong>Heladera de confianza</strong>Junto a la entrada: huevos, leche y manteca, de 7 a 21 hs todos los días.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ DATOS CLAVE ============================ -->
+    <section class="facts-band" aria-label="Cómo cultivamos">
+      <div class="container">
+        <ul class="facts-list">
+          <li><svg class="ico" aria-hidden="true"><use href="#i-sprout"/></svg><span><strong>Canteros sin labranza</strong> Suelo vivo y nutrido de forma natural desde 2017</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-egg"/></svg><span><strong>Gallinas pastoriles</strong> 300 ponedoras en rotación libre sobre pastura</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-leaf"/></svg><span><strong>100% pastura</strong> Carne vacuna y ovina criada en nuestros propios pastizales</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-truck"/></svg><span><strong>10 km</strong> Recorrido promedio desde nuestros surcos a tu cocina</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============================ DE ESTACIÓN ============================ -->
+    <section class="section season" id="season" aria-labelledby="season-title">
+      <div class="container">
+        <div class="row align-items-end g-4 section-head">
+          <div class="col-lg-7">
+            <p class="eyebrow"><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg>De estación ahora</p>
+            <h2 class="section-title" id="season-title">Lo que nace de nuestra tierra en <span class="text-soil" data-month-title>Septiembre</span></h2>
+          </div>
+          <div class="col-lg-5">
+            <p class="section-lead">Elegí un mes para descubrir qué cultivamos, dónde conseguirlo y cuánto dura su temporada. Cada franja va de enero a diciembre; las celdas llenas son los meses disponibles y las oscuras sus semanas óptimas.</p>
+          </div>
+        </div>
+
+        <div class="month-picker" data-month-picker>
+          <button type="button" class="month-step" data-month-step="-1" aria-label="Mes anterior"><svg class="ico" aria-hidden="true"><use href="#i-chev-l"/></svg></button>
+          <div class="month-list" role="group" aria-label="Elegir un mes">
+            <button type="button" class="month-btn" data-month="1" aria-pressed="false" aria-label="Enero">Ene</button>
+            <button type="button" class="month-btn" data-month="2" aria-pressed="false" aria-label="Febrero">Feb</button>
+            <button type="button" class="month-btn" data-month="3" aria-pressed="false" aria-label="Marzo">Mar</button>
+            <button type="button" class="month-btn" data-month="4" aria-pressed="false" aria-label="Abril">Abr</button>
+            <button type="button" class="month-btn" data-month="5" aria-pressed="false" aria-label="Mayo">May</button>
+            <button type="button" class="month-btn" data-month="6" aria-pressed="false" aria-label="Junio">Jun</button>
+            <button type="button" class="month-btn" data-month="7" aria-pressed="false" aria-label="Julio">Jul</button>
+            <button type="button" class="month-btn" data-month="8" aria-pressed="false" aria-label="Agosto">Ago</button>
+            <button type="button" class="month-btn" data-month="9" aria-pressed="true" aria-label="Septiembre">Sep</button>
+            <button type="button" class="month-btn" data-month="10" aria-pressed="false" aria-label="Octubre">Oct</button>
+            <button type="button" class="month-btn" data-month="11" aria-pressed="false" aria-label="Noviembre">Nov</button>
+            <button type="button" class="month-btn" data-month="12" aria-pressed="false" aria-label="Diciembre">Dic</button>
+          </div>
+          <button type="button" class="month-step" data-month-step="1" aria-label="Mes siguiente"><svg class="ico" aria-hidden="true"><use href="#i-chev-r"/></svg></button>
+        </div>
+
+        <div class="season-bar">
+          <p class="season-summary" data-season-summary aria-live="polite">19 cultivos de estación en Septiembre: 8 en su punto óptimo, 8 para cosechar vos mismo.</p>
+          <ul class="season-key" aria-label="Referencias">
+            <li><span class="key-cell"></span>De estación</li>
+            <li><span class="key-cell peak"></span>En su mejor momento</li>
+            <li><span class="key-cell now"></span>Mes seleccionado</li>
+          </ul>
+        </div>
+
+        <ul class="produce-grid" data-produce-grid>
+          <li class="produce-card status-peak"><div class="produce-top"><span class="produce-icon"><svg class="ico" aria-hidden="true"><use href="#i-apple"/></svg></span><div><h3 class="produce-name">Manzanas</h3><p class="produce-status">En su mejor momento</p></div></div><span class="season-strip" role="img" aria-label="De estación de Agosto a Marzo, óptimo en Septiembre y Octubre"><i class="on" data-m="E"></i><i class="on" data-m="F"></i><i class="on" data-m="M"></i><i class="" data-m="A"></i><i class="" data-m="M"></i><i class="" data-m="J"></i><i class="" data-m="J"></i><i class="on" data-m="A"></i><i class="on peak now" data-m="S"></i><i class="on peak" data-m="O"></i><i class="on" data-m="N"></i><i class="on" data-m="D"></i></span><ul class="produce-where" aria-label="Dónde conseguirlo"><li class="where-shop">Tienda</li><li class="where-box">Caja</li><li class="where-pick">Cosechá vos mismo</li></ul></li>
+          <li class="produce-card status-peak"><div class="produce-top"><span class="produce-icon"><svg class="ico" aria-hidden="true"><use href="#i-root"/></svg></span><div><h3 class="produce-name">Remolachas</h3><p class="produce-status">En su mejor momento</p></div></div><span class="season-strip" role="img" aria-label="De estación de Junio a Noviembre, óptimo en Agosto y Septiembre"><i class="" data-m="E"></i><i class="" data-m="F"></i><i class="" data-m="M"></i><i class="" data-m="A"></i><i class="" data-m="M"></i><i class="on" data-m="J"></i><i class="on" data-m="J"></i><i class="on peak" data-m="A"></i><i class="on peak now" data-m="S"></i><i class="on peak" data-m="O"></i><i class="on" data-m="N"></i><i class="" data-m="D"></i></span><ul class="produce-where" aria-label="Dónde conseguirlo"><li class="where-shop">Tienda</li><li class="where-box">Caja</li></ul></li>
+          <li class="produce-card status-peak"><div class="produce-top"><span class="produce-icon"><svg class="ico" aria-hidden="true"><use href="#i-berry"/></svg></span><div><h3 class="produce-name">Moras</h3><p class="produce-status">En su mejor momento</p></div></div><span class="season-strip" role="img" aria-label="De estación de Agosto a Septiembre, óptimo en Septiembre"><i class="" data-m="E"></i><i class="" data-m="F"></i><i class="" data-m="M"></i><i class="" data-m="A"></i><i class="" data-m="M"></i><i class="" data-m="J"></i><i class="" data-m="J"></i><i class="on" data-m="A"></i><i class="on peak now" data-m="S"></i><i class="" data-m="O"></i><i class="" data-m="N"></i><i class="" data-m="D"></i></span><ul class="produce-where" aria-label="Dónde conseguirlo"><li class="where-pick">Cosechá vos mismo</li></ul></li>
+          <li class="produce-card status-peak"><div class="produce-top"><span class="produce-icon"><svg class="ico" aria-hidden="true"><use href="#i-root"/></svg></span><div><h3 class="produce-name">Zanahorias</h3><p class="produce-status">En su mejor momento</p></div></div><span class="season-strip" role="img" aria-label="De estación de Junio a Enero, óptimo en Septiembre y Octubre"><i class="on" data-m="E"></i><i class="" data-m="F"></i><i class="" data-m="M"></i><i class="" data-m="A"></i><i class="" data-m="M"></i><i class="on" data-m="J"></i><i class="on" data-m="J"></i><i class="on" data-m="A"></i><i class="on peak now" data-m="S"></i><i class="on peak" data-m="O"></i><i class="on" data-m="N"></i><i class="on" data-m="D"></i></span><ul class="produce-where" aria-label="Dónde conseguirlo"><li class="where-shop">Tienda</li><li class="where-box">Caja</li></ul></li>
+          <li class="produce-card status-peak"><div class="produce-top"><span class="produce-icon"><svg class="ico" aria-hidden="true"><use href="#i-allium"/></svg></span><div><h3 class="produce-name">Cebollas</h3><p class="produce-status">En su mejor momento</p></div></div><span class="season-strip" role="img" aria-label="De estación de Agosto a Marzo, óptimo en Septiembre"><i class="on" data-m="E"></i><i class="on" data-m="F"></i><i class="on" data-m="M"></i><i class="" data-m="A"></i><i class="" data-m="M"></i><i class="" data-m="J"></i><i class="" data-m="J"></i><i class="on" data-m="A"></i><i class="on peak now" data-m="S"></i><i class="on" data-m="O"></i><i class="on" data-m="N"></i><i class="on" data-m="D"></i></span><ul class="produce-where" aria-label="Dónde conseguirlo"><li class="where-shop">Tienda</li><li class="where-box">Caja</li></ul></li>
+          <li class="produce-card status-peak"><div class="produce-top"><span class="produce-icon"><svg class="ico" aria-hidden="true"><use href="#i-berry"/></svg></span><div><h3 class="produce-name">Frambuesas</h3><p class="produce-status">En su mejor momento</p></div></div><span class="season-strip" role="img" aria-label="De estación de Julio a Octubre, óptimo en Julio y Septiembre"><i class="" data-m="E"></i><i class="" data-m="F"></i><i class="" data-m="M"></i><i class="" data-m="A"></i><i class="" data-m="M"></i><i class="" data-m="J"></i><i class="on peak" data-m="J"></i><i class="on" data-m="A"></i><i class="on peak now" data-m="S"></i><i class="on" data-m="O"></i><i class="" data-m="N"></i><i class="" data-m="D"></i></span><ul class="produce-where" aria-label="Dónde conseguirlo"><li class="where-shop">Tienda</li><li class="where-pick">Cosechá vos mismo</li></ul></li>
+          <li class="produce-card status-peak"><div class="produce-top"><span class="produce-icon"><svg class="ico" aria-hidden="true"><use href="#i-corn"/></svg></span><div><h3 class="produce-name">Choclos</h3><p class="produce-status">En su mejor momento</p></div></div><span class="season-strip" role="img" aria-label="De estación de Agosto a Octubre, óptimo en Septiembre"><i class="" data-m="E"></i><i class="" data-m="F"></i><i class="" data-m="M"></i><i class="" data-m="A"></i><i class="" data-m="M"></i><i class="" data-m="J"></i><i class="" data-m="J"></i><i class="on" data-m="A"></i><i class="on peak now" data-m="S"></i><i class="on" data-m="O"></i><i class="" data-m="N"></i><i class="" data-m="D"></i></span><ul class="produce-where" aria-label="Dónde conseguirlo"><li class="where-shop">Tienda</li><li class="where-box">Caja</li><li class="where-pick">Cosechá vos mismo</li></ul></li>
+          <li class="produce-card status-peak"><div class="produce-top"><span class="produce-icon"><svg class="ico" aria-hidden="true"><use href="#i-tomato"/></svg></span><div><h3 class="produce-name">Tomates</h3><p class="produce-status">En su mejor momento</p></div></div><span class="season-strip" role="img" aria-label="De estación de Julio a Octubre, óptimo en Agosto y Septiembre"><i class="" data-m="E"></i><i class="" data-m="F"></i><i class="" data-m="M"></i><i class="" data-m="A"></i><i class="" data-m="M"></i><i class="" data-m="J"></i><i class="on" data-m="J"></i><i class="on peak" data-m="A"></i><i class="on peak now" data-m="S"></i><i class="on" data-m="O"></i><i class="" data-m="N"></i><i class="" data-m="D"></i></span><ul class="produce-where" aria-label="Dónde conseguirlo"><li class="where-shop">Tienda</li><li class="where-box">Caja</li></ul></li>
+          <li class="produce-card status-fresh"><div class="produce-top"><span class="produce-icon"><svg class="ico" aria-hidden="true"><use href="#i-leaf"/></svg></span><div><h3 class="produce-name">Kale</h3><p class="produce-status">Recién cosechado</p></div></div><span class="season-strip" role="img" aria-label="De estación de Septiembre a Abril, óptimo en Noviembre, Diciembre, Enero y Febrero"><i class="on peak" data-m="E"></i><i class="on peak" data-m="F"></i><i class="on" data-m="M"></i><i class="on" data-m="A"></i><i class="" data-m="M"></i><i class="" data-m="J"></i><i class="" data-m="J"></i><i class="" data-m="A"></i><i class="on now" data-m="S"></i><i class="on" data-m="O"></i><i class="on peak" data-m="N"></i><i class="on peak" data-m="D"></i></span><ul class="produce-where" aria-label="Dónde conseguirlo"><li class="where-shop">Tienda</li><li class="where-box">Caja</li></ul></li>
+          <li class="produce-card status-fresh"><div class="produce-top"><span class="produce-icon"><svg class="ico" aria-hidden="true"><use href="#i-allium"/></svg></span><div><h3 class="produce-name">Puerros</h3><p class="produce-status">Recién cosechado</p></div></div><span class="season-strip" role="img" aria-label="De estación de Septiembre a Abril, óptimo en Noviembre, Diciembre y Enero"><i class="on peak" data-m="E"></i><i class="on" data-m="F"></i><i class="on" data-m="M"></i><i class="on" data-m="A"></i><i class="" data-m="M"></i><i class="" data-m="J"></i><i class="" data-m="J"></i><i class="" data-m="A"></i><i class="on now" data-m="S"></i><i class="on" data-m="O"></i><i class="on peak" data-m="N"></i><i class="on peak" data-m="D"></i></span><ul class="produce-where" aria-label="Dónde conseguirlo"><li class="where-shop">Tienda</li><li class="where-box">Caja</li></ul></li>
+          <li class="produce-card status-fresh"><div class="produce-top"><span class="produce-icon"><svg class="ico" aria-hidden="true"><use href="#i-apple"/></svg></span><div><h3 class="produce-name">Peras</h3><p class="produce-status">Recién cosechado</p></div></div><span class="season-strip" role="img" aria-label="De estación de Septiembre a Noviembre, óptimo en Octubre"><i class="" data-m="E"></i><i class="" data-m="F"></i><i class="" data-m="M"></i><i class="" data-m="A"></i><i class="" data-m="M"></i><i class="" data-m="J"></i><i class="" data-m="J"></i><i class="" data-m="A"></i><i class="on now" data-m="S"></i><i class="on peak" data-m="O"></i><i class="on" data-m="N"></i><i class="" data-m="D"></i></span><ul class="produce-where" aria-label="Dónde conseguirlo"><li class="where-shop">Tienda</li><li class="where-box">Caja</li></ul></li>
+          <li class="produce-card status-fresh"><div class="produce-top"><span class="produce-icon"><svg class="ico" aria-hidden="true"><use href="#i-leaf"/></svg></span><div><h3 class="produce-name">Espinaca</h3><p class="produce-status">Recién cosechado</p></div></div><span class="season-strip" role="img" aria-label="De estación de Abril a Junio y Septiembre a Octubre, óptimo en Mayo"><i class="" data-m="E"></i><i class="" data-m="F"></i><i class="" data-m="M"></i><i class="on" data-m="A"></i><i class="on peak" data-m="M"></i><i class="on" data-m="J"></i><i class="" data-m="J"></i><i class="" data-m="A"></i><i class="on now" data-m="S"></i><i class="on" data-m="O"></i><i class="" data-m="N"></i><i class="" data-m="D"></i></span><ul class="produce-where" aria-label="Dónde conseguirlo"><li class="where-box">Caja</li></ul></li>
+          <li class="produce-card status-fresh"><div class="produce-top"><span class="produce-icon"><svg class="ico" aria-hidden="true"><use href="#i-squash"/></svg></span><div><h3 class="produce-name">Calabazas y zapallos</h3><p class="produce-status">Recién cosechado</p></div></div><span class="season-strip" role="img" aria-label="De estación de Septiembre a Enero, óptimo en Octubre"><i class="on" data-m="E"></i><i class="" data-m="F"></i><i class="" data-m="M"></i><i class="" data-m="A"></i><i class="" data-m="M"></i><i class="" data-m="J"></i><i class="" data-m="J"></i><i class="" data-m="A"></i><i class="on now" data-m="S"></i><i class="on peak" data-m="O"></i><i class="on" data-m="N"></i><i class="on" data-m="D"></i></span><ul class="produce-where" aria-label="Dónde conseguirlo"><li class="where-shop">Tienda</li><li class="where-box">Caja</li><li class="where-pick">Cosechá vos mismo</li></ul></li>
+          <li class="produce-card status-on"><div class="produce-top"><span class="produce-icon"><svg class="ico" aria-hidden="true"><use href="#i-squash"/></svg></span><div><h3 class="produce-name">Zucchinis</h3><p class="produce-status">De estación</p></div></div><span class="season-strip" role="img" aria-label="De estación de Junio a Octubre, óptimo en Julio y Agosto"><i class="" data-m="E"></i><i class="" data-m="F"></i><i class="" data-m="M"></i><i class="" data-m="A"></i><i class="" data-m="M"></i><i class="on" data-m="J"></i><i class="on peak" data-m="J"></i><i class="on peak" data-m="A"></i><i class="on now" data-m="S"></i><i class="on" data-m="O"></i><i class="" data-m="N"></i><i class="" data-m="D"></i></span><ul class="produce-where" aria-label="Dónde conseguirlo"><li class="where-shop">Tienda</li><li class="where-box">Caja</li></ul></li>
+          <li class="produce-card status-on"><div class="produce-top"><span class="produce-icon"><svg class="ico" aria-hidden="true"><use href="#i-pod"/></svg></span><div><h3 class="produce-name">Chauchas</h3><p class="produce-status">De estación</p></div></div><span class="season-strip" role="img" aria-label="De estación de Julio a Octubre, óptimo en Agosto"><i class="" data-m="E"></i><i class="" data-m="F"></i><i class="" data-m="M"></i><i class="" data-m="A"></i><i class="" data-m="M"></i><i class="" data-m="J"></i><i class="on" data-m="J"></i><i class="on peak" data-m="A"></i><i class="on now" data-m="S"></i><i class="on" data-m="O"></i><i class="" data-m="N"></i><i class="" data-m="D"></i></span><ul class="produce-where" aria-label="Dónde conseguirlo"><li class="where-shop">Tienda</li><li class="where-box">Caja</li><li class="where-pick">Cosechá vos mismo</li></ul></li>
+          <li class="produce-card status-on"><div class="produce-top"><span class="produce-icon"><svg class="ico" aria-hidden="true"><use href="#i-leaf"/></svg></span><div><h3 class="produce-name">Hojas verdes para ensalada</h3><p class="produce-status">De estación</p></div></div><span class="season-strip" role="img" aria-label="De estación de Abril a Octubre, óptimo en Junio y Julio"><i class="" data-m="E"></i><i class="" data-m="F"></i><i class="" data-m="M"></i><i class="on" data-m="A"></i><i class="on" data-m="M"></i><i class="on peak" data-m="J"></i><i class="on peak" data-m="J"></i><i class="on" data-m="A"></i><i class="on now" data-m="S"></i><i class="on" data-m="O"></i><i class="" data-m="N"></i><i class="" data-m="D"></i></span><ul class="produce-where" aria-label="Dónde conseguirlo"><li class="where-shop">Tienda</li><li class="where-box">Caja</li></ul></li>
+          <li class="produce-card status-last"><div class="produce-top"><span class="produce-icon"><svg class="ico" aria-hidden="true"><use href="#i-apple"/></svg></span><div><h3 class="produce-name">Ciruelas</h3><p class="produce-status">Últimas semanas</p></div></div><span class="season-strip" role="img" aria-label="De estación de Agosto a Septiembre, óptimo en Agosto"><i class="" data-m="E"></i><i class="" data-m="F"></i><i class="" data-m="M"></i><i class="" data-m="A"></i><i class="" data-m="M"></i><i class="" data-m="J"></i><i class="" data-m="J"></i><i class="on peak" data-m="A"></i><i class="on now" data-m="S"></i><i class="" data-m="O"></i><i class="" data-m="N"></i><i class="" data-m="D"></i></span><ul class="produce-where" aria-label="Dónde conseguirlo"><li class="where-shop">Tienda</li><li class="where-pick">Cosechá vos mismo</li></ul></li>
+          <li class="produce-card status-last"><div class="produce-top"><span class="produce-icon"><svg class="ico" aria-hidden="true"><use href="#i-root"/></svg></span><div><h3 class="produce-name">Rabanitos</h3><p class="produce-status">Últimas semanas</p></div></div><span class="season-strip" role="img" aria-label="De estación de Abril a Septiembre, óptimo en Mayo y Junio"><i class="" data-m="E"></i><i class="" data-m="F"></i><i class="" data-m="M"></i><i class="on" data-m="A"></i><i class="on peak" data-m="M"></i><i class="on peak" data-m="J"></i><i class="on" data-m="J"></i><i class="on" data-m="A"></i><i class="on now" data-m="S"></i><i class="" data-m="O"></i><i class="" data-m="N"></i><i class="" data-m="D"></i></span><ul class="produce-where" aria-label="Dónde conseguirlo"><li class="where-box">Caja</li></ul></li>
+          <li class="produce-card status-last"><div class="produce-top"><span class="produce-icon"><svg class="ico" aria-hidden="true"><use href="#i-berry"/></svg></span><div><h3 class="produce-name">Frutillas</h3><p class="produce-status">Últimas semanas</p></div></div><span class="season-strip" role="img" aria-label="De estación de Junio a Septiembre, óptimo en Junio y Julio"><i class="" data-m="E"></i><i class="" data-m="F"></i><i class="" data-m="M"></i><i class="" data-m="A"></i><i class="" data-m="M"></i><i class="on peak" data-m="J"></i><i class="on peak" data-m="J"></i><i class="on" data-m="A"></i><i class="on now" data-m="S"></i><i class="" data-m="O"></i><i class="" data-m="N"></i><i class="" data-m="D"></i></span><ul class="produce-where" aria-label="Dónde conseguirlo"><li class="where-shop">Tienda</li><li class="where-pick">Cosechá vos mismo</li></ul></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============================ CAJAS DE VERDURAS ============================ -->
+    <section class="section boxes" id="boxes" aria-labelledby="boxes-title">
+      <div class="container">
+        <div class="section-head text-lg-center">
+          <p class="eyebrow justify-content-lg-center"><svg class="ico" aria-hidden="true"><use href="#i-basket"/></svg>Suscripción de cajas de verduras</p>
+          <h2 class="section-title" id="boxes-title">Lo mejor de la semana, en tu puerta cada jueves</h2>
+          <p class="section-lead mx-lg-auto">Nuestras cajas agroecológicas comunitarias se cosechan y preparan los miércoles por la tarde con lo más fresco de la huerta. Podés pausar una semana por vacaciones o cambiar tu opción antes del lunes a medianoche.</p>
+        </div>
+
+        <form class="box-builder" data-box-builder novalidate>
+          <fieldset class="freq-toggle">
+            <legend class="visually-hidden">¿Con qué frecuencia te gustaría recibir tu caja?</legend>
+            <input type="radio" class="freq-input" name="freq" id="freq-weekly" value="weekly" checked>
+            <label class="freq-option" for="freq-weekly">Todas las semanas</label>
+            <input type="radio" class="freq-input" name="freq" id="freq-fortnightly" value="fortnightly">
+            <label class="freq-option" for="freq-fortnightly">Cada dos semanas</label>
+          </fieldset>
+          <p class="freq-note">Las cajas semanales tienen mejor precio por caja porque nos ayudan a planificar la siembra y cosecha.</p>
+
+          <fieldset class="tier-grid">
+            <legend class="visually-hidden">Tamaño de la caja</legend>
+
+            <div class="tier">
+              <input class="tier-input" type="radio" name="tier" id="tier-small" value="small" data-name="Caja Chica" data-weekly="16500" data-fortnightly="18000">
+              <label class="tier-card" for="tier-small">
+                <span class="tier-check" aria-hidden="true"><svg class="ico"><use href="#i-check"/></svg></span>
+                <span class="tier-name">Chica</span>
+                <span class="tier-serves">Para 1&ndash;2 personas</span>
+                <span class="tier-price"><span class="tier-amount" data-tier-price>$16.500</span><span class="tier-per">por caja</span></span>
+                <span class="tier-points">
+                  <span>6&ndash;7 variedades, aprox. 4,5 kg</span>
+                  <span>Papas o tubérculos cada semana</span>
+                  <span>Hojas verdes o ensalada</span>
+                </span>
+              </label>
+            </div>
+
+            <div class="tier tier-featured">
+              <input class="tier-input" type="radio" name="tier" id="tier-family" value="family" data-name="Caja Familiar" data-weekly="23000" data-fortnightly="25000" checked>
+              <label class="tier-card" for="tier-family">
+                <span class="tier-badge">La más elegida</span>
+                <span class="tier-check" aria-hidden="true"><svg class="ico"><use href="#i-check"/></svg></span>
+                <span class="tier-name">Familiar</span>
+                <span class="tier-serves">Para 3&ndash;4 personas</span>
+                <span class="tier-price"><span class="tier-amount" data-tier-price>$23.000</span><span class="tier-per">por caja</span></span>
+                <span class="tier-points">
+                  <span>9&ndash;10 variedades, aprox. 7 kg</span>
+                  <span>Dos variedades de hojas verdes por semana</span>
+                  <span>Frutas del monte frutal en otoño</span>
+                </span>
+              </label>
+            </div>
+
+            <div class="tier">
+              <input class="tier-input" type="radio" name="tier" id="tier-large" value="large" data-name="Caja Grande" data-weekly="31000" data-fortnightly="33500">
+              <label class="tier-card" for="tier-large">
+                <span class="tier-check" aria-hidden="true"><svg class="ico"><use href="#i-check"/></svg></span>
+                <span class="tier-name">Grande</span>
+                <span class="tier-serves">Para 5 o más personas</span>
+                <span class="tier-price"><span class="tier-amount" data-tier-price>$31.000</span><span class="tier-per">por caja</span></span>
+                <span class="tier-points">
+                  <span>12 variedades, aprox. 10 kg</span>
+                  <span>Más tubérculos y raíces para cocinar en lote</span>
+                  <span>Un atado de aromáticas cada semana</span>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="row g-4 box-lower">
+            <div class="col-lg-7">
+              <fieldset class="addons">
+                <legend class="addons-title">Agregados para cada entrega</legend>
+                <label class="addon">
+                  <input type="checkbox" class="addon-input" name="addon" value="eggs" data-name="Media docena de huevos de campo" data-price="2900">
+                  <span class="addon-tick" aria-hidden="true"><svg class="ico"><use href="#i-check"/></svg></span>
+                  <span class="addon-body"><span class="addon-name">Media docena de huevos pastoriles</span><span class="addon-desc">De nuestras gallinas libres en pasturas</span></span>
+                  <span class="addon-price">+$2.900</span>
+                </label>
+                <label class="addon">
+                  <input type="checkbox" class="addon-input" name="addon" value="fruit" data-name="Bolsa de fruta de estación" data-price="4500">
+                  <span class="addon-tick" aria-hidden="true"><svg class="ico"><use href="#i-check"/></svg></span>
+                  <span class="addon-body"><span class="addon-name">Bolsa de fruta del monte frutal</span><span class="addon-desc">Manzanas, peras y frutos rojos según disponibilidad</span></span>
+                  <span class="addon-price">+$4.500</span>
+                </label>
+                <label class="addon">
+                  <input type="checkbox" class="addon-input" name="addon" value="bread" data-name="Pan de masa madre" data-price="4200">
+                  <span class="addon-tick" aria-hidden="true"><svg class="ico"><use href="#i-check"/></svg></span>
+                  <span class="addon-body"><span class="addon-name">Pan hogaza de masa madre</span><span class="addon-desc">Horneado artesanalmente la mañana de entrega</span></span>
+                  <span class="addon-price">+$4.200</span>
+                </label>
+                <label class="addon">
+                  <input type="checkbox" class="addon-input" name="addon" value="flowers" data-name="Ramo de flores frescas" data-price="6000">
+                  <span class="addon-tick" aria-hidden="true"><svg class="ico"><use href="#i-check"/></svg></span>
+                  <span class="addon-body"><span class="addon-name">Ramo silvestre del jardín de corte</span><span class="addon-desc">Flores frescas y aromáticas según la estación</span></span>
+                  <span class="addon-price">+$6.000</span>
+                </label>
+              </fieldset>
+              <ul class="box-promises">
+                <li><svg class="ico" aria-hidden="true"><use href="#i-truck"/></svg>Envío sin cargo en toda nuestra zona de entrega</li>
+                <li><svg class="ico" aria-hidden="true"><use href="#i-sprout"/></svg>Cajones de madera retornables, sin plásticos de un solo uso</li>
+                <li><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg>Pausá, reprogramá o cancelá online cualquier semana</li>
+              </ul>
+            </div>
+
+            <div class="col-lg-5">
+              <div class="box-summary" aria-labelledby="box-summary-title">
+                <h3 class="box-summary-title" id="box-summary-title">Tu caja</h3>
+                <ul class="summary-lines" data-box-lines>
+                  <li><span>Caja Familiar, todas las semanas</span><span>$23.000</span></li>
+                </ul>
+                <p class="summary-total"><span>Por caja</span><strong data-box-total>$23.000</strong></p>
+                <p class="summary-meta" data-box-meta>Aprox. $99.667 al mes</p>
+                <p class="summary-first"><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg><span>Primera entrega: <strong data-first-box>Jueves 1 de Octubre</strong></span></p>
+
+                <div class="summary-fields" data-box-fields>
+                  <div class="field">
+                    <label class="form-label" for="box-postcode">Código postal de entrega</label>
+                    <input class="form-control" type="text" id="box-postcode" name="postcode" autocomplete="postal-code" placeholder="ej: 1425 o CABA" data-required data-type="postcode" aria-describedby="box-postcode-err">
+                    <span class="field-error" id="box-postcode-err">Ingresá tu código postal o zona para confirmar el reparto.</span>
+                  </div>
+                  <div class="field">
+                    <label class="form-label" for="box-email">Correo electrónico</label>
+                    <input class="form-control" type="email" id="box-email" name="email" autocomplete="email" placeholder="vos@ejemplo.com" data-required data-type="email" aria-describedby="box-email-err">
+                    <span class="field-error" id="box-email-err">Ingresá tu email para confirmar los detalles de entrega.</span>
+                  </div>
+                  <button type="submit" class="btn btn-green btn-lg w-100">Comenzar mi suscripción</button>
+                  <p class="summary-fine">No se realiza ningún cobro hasta que se prepare tu primer pedido.</p>
+                </div>
+                <div class="form-success" role="status" data-success hidden></div>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ============================ HORARIOS DE ATENCIÓN ============================ -->
+    <section class="section hours" id="hours" aria-labelledby="hours-title">
+      <div class="container">
+        <div class="row g-4 g-lg-5 align-items-center">
+          <div class="col-lg-6">
+            <div class="hours-photo">
+              <img src="img/shop-crates.jpg" alt="Puerros, manzanas y peras en cajones de madera con pizarras de precios escritas a mano" width="960" height="720" loading="lazy" decoding="async">
+              <div class="kraft-tag">
+                <span class="kraft-tag-hole" aria-hidden="true"></span>
+                <p><strong>42</strong> productos cosechados de nuestros campos en la tienda esta semana</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <p class="eyebrow"><svg class="ico" aria-hidden="true"><use href="#i-barn"/></svg>Puesto de campo</p>
+            <h2 class="section-title" id="hours-title">Horarios de la tienda</h2>
+            <p class="status-pill" data-open-status><span class="status-dot" aria-hidden="true"></span><span class="status-text">Abierto de martes a domingo</span></p>
+            <table class="hours-table">
+              <caption class="visually-hidden">Horarios de apertura de la tienda del vivero por día</caption>
+              <tbody>
+                <tr data-hours-row data-day="1"><th scope="row">Lunes</th><td>Cerrado <span class="hours-aside">heladera de confianza disponible</span></td></tr>
+                <tr data-hours-row data-day="2"><th scope="row">Martes</th><td>08:30 a 18:00 hs</td></tr>
+                <tr data-hours-row data-day="3"><th scope="row">Miércoles</th><td>08:30 a 18:00 hs</td></tr>
+                <tr data-hours-row data-day="4"><th scope="row">Jueves</th><td>08:30 a 18:00 hs</td></tr>
+                <tr data-hours-row data-day="5"><th scope="row">Viernes</th><td>08:30 a 18:00 hs</td></tr>
+                <tr data-hours-row data-day="6"><th scope="row">Sábado</th><td>08:00 a 18:00 hs</td></tr>
+                <tr data-hours-row data-day="0"><th scope="row">Domingo</th><td>09:00 a 16:00 hs</td></tr>
+              </tbody>
+            </table>
+            <ul class="hours-notes">
+              <li><svg class="ico" aria-hidden="true"><use href="#i-egg"/></svg>Heladera de confianza junto a la tranquera con huevos, leche y manteca, de 7 a 21 hs todos los días.</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg>Feriados de 9 a 16 hs. Cerrado 25 y 26 de diciembre y 1 de enero.</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-parking"/></svg>Estacionamiento gratuito en el predio, con lugares preferenciales junto a la entrada.</li>
+            </ul>
+            <a class="link-arrow" href="visit.html">Planificá tu visita <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ COSECHÁ VOS MISMO ============================ -->
+    <section class="section pyo" id="pyo" aria-labelledby="pyo-title">
+      <div class="container">
+        <div class="row g-4 g-lg-5">
+          <div class="col-lg-4">
+            <p class="eyebrow eyebrow-light"><svg class="ico" aria-hidden="true"><use href="#i-berry"/></svg>Cosechá vos mismo</p>
+            <h2 class="section-title" id="pyo-title">Qué se puede cosechar esta semana</h2>
+            <p class="pyo-lead">Recorremos los surcos a primera hora de la mañana y actualizamos la pizarra a las 8 hs. Encontrá canastas y recipientes en el puesto de cosecha; pesás y abonás al salir.</p>
+            <figure class="pyo-photo">
+              <img src="img/pyo-strawberries.jpg" alt="Una canasta verde con frutillas recién cosechadas entre las plantas" width="960" height="640" loading="lazy" decoding="async">
+            </figure>
+            <p class="pyo-hours"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg>Campos abiertos todos los días de 9 a 17 hs (último ingreso 16 hs)</p>
+            <a class="btn btn-straw" href="visit.html#pyo">Leé la guía de cosecha</a>
+          </div>
+          <div class="col-lg-8">
+            <div class="pick-board">
+              <div class="board-head">
+                <p class="board-title">Pizarra de cosecha</p>
+                <p class="board-week" data-week-label>Semana del Lunes 21 de Septiembre</p>
+              </div>
+              <ul class="board-legend" aria-label="Nivel de disponibilidad">
+                <li><span class="tally" data-level="4" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Abundante</li>
+                <li><span class="tally" data-level="3" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Bueno</li>
+                <li><span class="tally" data-level="2" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Limitado</li>
+                <li><span class="tally" data-level="1" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Últimos días</li>
+              </ul>
+              <table class="board-table">
+                <caption class="visually-hidden">Cultivos disponibles para cosecha propia esta semana, ubicación, maduración y precio</caption>
+                <thead>
+                  <tr><th scope="col">Cultivo</th><th scope="col">Ubicación</th><th scope="col">Disponibilidad</th><th scope="col">Precio</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row"><span class="crop">Frambuesas de otoño</span><span class="variety">Autumn Bliss, Joan J</span></th>
+                    <td data-label="Ubicación">Campo 4, hilera larga</td>
+                    <td data-label="Disponibilidad"><span class="tally" data-level="4" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Abundante</td>
+                    <td data-label="Precio">$8.400/kg</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><span class="crop">Manzanas</span><span class="variety">Discovery, Gala</span></th>
+                    <td data-label="Ubicación">Monte frutal alto</td>
+                    <td data-label="Disponibilidad"><span class="tally" data-level="4" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Abundante</td>
+                    <td data-label="Precio">$2.800/kg</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><span class="crop">Choclos dulces</span><span class="variety">Selección tierna</span></th>
+                    <td data-label="Ubicación">Campo 6, junto al galpón</td>
+                    <td data-label="Disponibilidad"><span class="tally" data-level="3" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Bueno</td>
+                    <td data-label="Precio">$700 c/u</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><span class="crop">Ciruelas</span><span class="variety">Victoria, Remolacha</span></th>
+                    <td data-label="Ubicación">Monte frutal bajo</td>
+                    <td data-label="Disponibilidad"><span class="tally" data-level="2" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Limitado</td>
+                    <td data-label="Precio">$3.600/kg</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><span class="crop">Moras</span><span class="variety">Sin espinas (Loch Ness)</span></th>
+                    <td data-label="Ubicación">Sendero de los cercos</td>
+                    <td data-label="Disponibilidad"><span class="tally" data-level="2" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Limitado</td>
+                    <td data-label="Precio">$6.000/kg</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><span class="crop">Girasoles</span><span class="variety">Cortá tus propias varas</span></th>
+                    <td data-label="Ubicación">Campo 5</td>
+                    <td data-label="Disponibilidad"><span class="tally" data-level="3" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Bueno</td>
+                    <td data-label="Precio">$1.000 la vara</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><span class="crop">Frutillas</span><span class="variety">Cuatro estaciones</span></th>
+                    <td data-label="Ubicación">Campo 2</td>
+                    <td data-label="Disponibilidad"><span class="tally" data-level="1" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Últimos días</td>
+                    <td data-label="Precio">$5.200/kg</td>
+                  </tr>
+                  <tr class="is-soon">
+                    <th scope="row"><span class="crop">Calabazas y zapallos</span><span class="variety">Cabutia, Tetsukabuto, Halloween</span></th>
+                    <td data-label="Ubicación">Sector calabazas</td>
+                    <td data-label="Disponibilidad"><span class="soon-badge">Abre Sáb 17 Oct</span></td>
+                    <td data-label="Precio">desde $3.000 c/u</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ NUESTRA HISTORIA ============================ -->
+    <section class="section story" id="story" aria-labelledby="story-title">
+      <div class="container">
+        <div class="row g-4 g-lg-5 align-items-center">
+          <div class="col-lg-6">
+            <div class="story-media">
+              <img class="story-main" src="img/story-barn.jpg" alt="Un antiguo galpón de madera roja en una pradera verde" width="960" height="640" loading="lazy" decoding="async">
+              <img class="story-inset" src="img/story-orchard.jpg" alt="Manzanos en flor en el monte frutal" width="640" height="480" loading="lazy" decoding="async">
+              <p class="story-caption">
+                <svg class="hand-arrow" viewBox="0 0 60 40" aria-hidden="true"><path d="M57 34C44 32 26 24 16 8"/><path d="M12 18l4-10 9 5"/></svg>
+                El antiguo galpón de trilla, hoy nuestra tienda de campo
+              </p>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <p class="eyebrow"><svg class="ico" aria-hidden="true"><use href="#i-barn"/></svg>Nuestra historia</p>
+            <h2 class="section-title" id="story-title">Tres generaciones en el mismo camino de tierra</h2>
+            <p>Vivero Propio nació sobre 25 hectáreas de campo natural cuando Arturo y Juana comenzaron este sueño en 1962. Con esfuerzo y amor por la tierra, su hijo Tomás instaló la primera huerta en los años ochenta y ofrecía las cosechas en un tablón junto a la tranquera.</p>
+            <p>Hoy su nieta Martina gestiona el vivero junto a su compañero Santiago y un equipo de nueve personas. Producimos más de sesenta cultivos al año en canteros vivos sin labranza química, cuidamos animales sobre pasturas y plantamos kilómetros de cortinas biológicas para proteger a los polinizadores y aves nativas.</p>
+            <ol class="timeline">
+              <li><span class="tl-year">1962</span><span>Arturo y Juana inician el predio rural familiar</span></li>
+              <li><span class="tl-year">1987</span><span>Primer puesto de verduras frescas junto a la tranquera</span></li>
+              <li><span class="tl-year">2009</span><span>Salen los primeros 40 repartos de cajas de campo</span></li>
+              <li><span class="tl-year">2017</span><span>Transición agroecológica completa a canteros regenerativos</span></li>
+              <li><span class="tl-year">Hoy</span><span>60 hectáreas, 380 familias con caja semanal y tienda abierta</span></li>
+            </ol>
+          </div>
+        </div>
+
+        <ul class="stats-row">
+          <li><span class="stat-num" data-count="60">60</span><span class="stat-label">hectáreas de campos, frutales y pasturas</span></li>
+          <li><span class="stat-num" data-count="62">62</span><span class="stat-label">variedades cultivadas este año</span></li>
+          <li><span class="stat-num" data-count="380">380</span><span class="stat-label">familias suscritas a la caja semanal</span></li>
+          <li><span class="stat-num" data-count="6" data-suffix=" km">6 km</span><span class="stat-label">de cercos nativos plantados desde 2010</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============================ EVENTOS ============================ -->
+    <section class="section events" id="events" aria-labelledby="events-title">
+      <div class="container">
+        <div class="row align-items-end g-4 section-head">
+          <div class="col-lg-7">
+            <p class="eyebrow"><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg>Eventos en el vivero</p>
+            <h2 class="section-title" id="events-title">Vení a pasar un día al aire libre</h2>
+          </div>
+          <div class="col-lg-5">
+            <p class="section-lead">Paseos guiados, festivales de temporada y talleres durante todo el año. Reservá online los eventos con cupo; para las demás jornadas, simplemente acercate con ropa cómoda.</p>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-4">
+            <article class="event-card">
+              <div class="event-media">
+                <img src="img/event-harvest.jpg" alt="Campo de calabazas maduras al atardecer" width="800" height="560" loading="lazy" decoding="async">
+                <p class="event-date"><span>Sáb&ndash;Dom</span><strong>3&ndash;4</strong><span>Oct</span></p>
+              </div>
+              <div class="event-body">
+                <p class="event-kind">Festival</p>
+                <h3 class="event-title">Festival de la cosecha</h3>
+                <p class="event-meta"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg>10 a 16 hs ambos días</p>
+                <p>Paseos en tractor por los campos, muestra de productos del pueblo, juegos tradicionales y música en vivo en el galpón. Traé tu picnic o disfrutá del buffet criollo.</p>
+                <div class="event-foot">
+                  <p class="event-price">Adultos $6.000 &middot; Niños $3.000</p>
+                  <button type="button" class="btn btn-green btn-sm" data-bs-toggle="modal" data-bs-target="#book-modal" data-event="Festival de la cosecha" data-dates="Sábado 3 de Octubre|Domingo 4 de Octubre" data-adult="6000" data-child="3000">Reservar entradas</button>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <article class="event-card">
+              <div class="event-media">
+                <img src="img/event-tour.jpg" alt="Un tractor pequeño trabajando en un campo verde rodeado de árboles" width="800" height="560" loading="lazy" decoding="async">
+                <p class="event-date"><span>Todos los</span><strong>Mié</strong><span>&amp; Sáb</span></p>
+              </div>
+              <div class="event-body">
+                <p class="event-kind">Recorrido</p>
+                <h3 class="event-title">Paseo guiado por el vivero</h3>
+                <p class="event-meta"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg>10:30 hs, aprox. 90 minutos</p>
+                <p>Caminá por las huertas agroecológicas, conocé a los animales de granja y degustá lo mejor que esté maduro en los invernáculos. Se recomienda calzado cómodo.</p>
+                <div class="event-foot">
+                  <p class="event-price">Adultos $9.000 &middot; Niños $5.000</p>
+                  <button type="button" class="btn btn-green btn-sm" data-bs-toggle="modal" data-bs-target="#book-modal" data-event="Paseo guiado por el vivero" data-recurring="3,6" data-adult="9000" data-child="5000">Reservar paseo</button>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <article class="event-card">
+              <div class="event-media">
+                <img src="img/event-apple.jpg" alt="Canasto de mimbre con manzanas rojas sobre el pasto soleado" width="800" height="560" loading="lazy" decoding="async">
+                <p class="event-date"><span>Dom</span><strong>27</strong><span>Sep</span></p>
+              </div>
+              <div class="event-body">
+                <p class="event-kind">Jornada abierta</p>
+                <h3 class="event-title">Domingo de prensado de manzanas</h3>
+                <p class="event-meta"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg>10 a 15 hs en el patio</p>
+                <p>Traé tus propias manzanas o compralas por bolsa en la granja y prensalas en nuestras prensas tradicionales. Llevate jugo natural recién exprimido en tus botellas.</p>
+                <div class="event-foot">
+                  <p class="event-price">Entrada libre y gratuita &middot; Jugo $3.000 el litro</p>
+                  <span class="event-free">Sin reserva previa</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <ul class="event-list">
+          <li>
+            <p class="event-list-date"><strong>17 Oct</strong><span>al 1 Nov</span></p>
+            <div class="event-list-body"><h3>Huerta de calabazas</h3><p>Elegí y cosechá tus propias calabazas y zapallos directo del campo. Carretillas a disposición.</p></div>
+            <p class="event-list-price">Desde $3.000 c/u</p>
+            <span class="event-free">Solo acercate</span>
+          </li>
+          <li>
+            <p class="event-list-date"><strong>5 Dic</strong><span>Sábado</span></p>
+            <div class="event-list-body"><h3>Taller de coronas y arreglos navideños</h3><p>Dos horas en el galpón trabajando con ramas, flores secas y follaje de nuestra reserva. Incluye materiales y merienda campestre.</p></div>
+            <p class="event-list-price">$38.000 por persona</p>
+            <button type="button" class="btn btn-outline-green btn-sm" data-bs-toggle="modal" data-bs-target="#book-modal" data-event="Taller de coronas y arreglos navideños" data-dates="Sábado 5 de Diciembre, 10:00 hs|Sábado 5 de Diciembre, 14:00 hs" data-adult="38000" data-child="">Reservar lugar</button>
+          </li>
+          <li>
+            <p class="event-list-date"><strong>12 Dic</strong><span>Sábado</span></p>
+            <div class="event-list-body"><h3>Música y fogón en el galpón</h3><p>Faroles, música folclórica en vivo, sopa caliente y fogón al atardecer. Contribuciones a beneficio de la escuela rural local.</p></div>
+            <p class="event-list-price">Gratis</p>
+            <span class="event-free">Entrada libre</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============================ BOLETÍN ============================ -->
+    <section class="newsletter" id="newsletter" aria-labelledby="news-title">
+      <div class="container">
+        <div class="news-card">
+          <svg class="news-doodle" viewBox="0 0 120 90" aria-hidden="true"><path d="M8 20h104v62H8z"/><path d="M8 20l52 38 52-38"/><path d="M8 82l40-30M112 82 72 52"/><path d="M92 8c6 2 10 6 12 12M100 4c4 1 7 3 9 6"/></svg>
+          <div class="row g-4 align-items-center">
+            <div class="col-lg-6">
+              <p class="eyebrow"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg>Boletín de novedades</p>
+              <h2 class="section-title" id="news-title">El boletín de los jueves</h2>
+              <p class="news-lead">Un correo semanal bien conciso: qué se está cosechando, qué trae la caja de la semana, una receta de cocina de campo y fechas de actividades. Podés desuscribirte cuando quieras con un solo clic.</p>
+            </div>
+            <div class="col-lg-6">
+              <form class="news-form" data-validate novalidate>
+                <div class="news-fields">
+                  <div class="news-row">
+                    <label class="visually-hidden" for="news-email">Correo electrónico</label>
+                    <input class="form-control" type="email" id="news-email" name="email" placeholder="vos@ejemplo.com" autocomplete="email" data-required data-type="email" aria-describedby="news-email-err">
+                    <button type="submit" class="btn btn-green">Suscribirme</button>
+                  </div>
+                  <span class="field-error" id="news-email-err">Ingresá una dirección de correo válida.</span>
+                  <fieldset class="news-interests">
+                    <legend>También me interesa recibir</legend>
+                    <label><input type="checkbox" name="interest" value="picking" checked> Novedades de cosecha propia</label>
+                    <label><input type="checkbox" name="interest" value="events"> Talleres y actividades</label>
+                    <label><input type="checkbox" name="interest" value="meat"> Fechas de cajas de carne pastoril</label>
+                  </fieldset>
+                </div>
+                <div class="form-success" role="status" data-success hidden></div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================ PIE DE PÁGINA ============================ -->
+  <footer class="site-footer">
+    <div class="footer-edge" aria-hidden="true"></div>
+    <div class="container">
+      <div class="row g-4 g-lg-5 footer-top">
+        <div class="col-lg-4">
+          <a class="brand brand-light" href="index.html" aria-label="Vivero Propio, inicio">
+            <svg class="brand-mark" aria-hidden="true"><use href="#logo"/></svg>
+            <span class="brand-text">
+              <span class="brand-name">Vivero Propio</span>
+              <span class="brand-sub">Campo y Granja Agroecológica</span>
+            </span>
+          </a>
+          <p class="footer-blurb">Un vivero y granja familiar que cultiva verduras, frutas, plantas y alimentos agroecológicos sobre 60 hectáreas de suelo vivo. Tienda de campo, cajas semanales y cosecha propia de junio a octubre.</p>
+          <ul class="social-list">
+            <li><a href="#" aria-label="Vivero Propio en Instagram"><svg class="ico" aria-hidden="true"><use href="#i-ig"/></svg></a></li>
+            <li><a href="#" aria-label="Vivero Propio en Facebook"><svg class="ico" aria-hidden="true"><use href="#i-fb"/></svg></a></li>
+            <li><a href="#" aria-label="Vivero Propio en YouTube"><svg class="ico" aria-hidden="true"><use href="#i-yt"/></svg></a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-2">
+          <h2 class="footer-title">Explorar</h2>
+          <ul class="footer-links">
+            <li><a href="#season">De estación ahora</a></li>
+            <li><a href="#boxes">Cajas de verduras</a></li>
+            <li><a href="#pyo">Cosechá vos mismo</a></li>
+            <li><a href="#events">Eventos campestres</a></li>
+            <li><a href="shop.html">Tienda de campo online</a></li>
+            <li><a href="visit.html#faq">Preguntas frecuentes</a></li>
+          </ul>
+        </div>
+
+        <div class="col-12 col-md-4 col-lg-3 order-last order-md-0">
+          <h2 class="footer-title">Horarios de la tienda</h2>
+          <ul class="hours-list" data-hours data-tz="America/Argentina/Buenos_Aires">
+            <li data-day="1" data-open="" data-close=""><span>Lunes</span><span>Cerrado</span></li>
+            <li data-day="2" data-open="08:30" data-close="18:00"><span>Martes</span><span>08:30 a 18:00 hs</span></li>
+            <li data-day="3" data-open="08:30" data-close="18:00"><span>Miércoles</span><span>08:30 a 18:00 hs</span></li>
+            <li data-day="4" data-open="08:30" data-close="18:00"><span>Jueves</span><span>08:30 a 18:00 hs</span></li>
+            <li data-day="5" data-open="08:30" data-close="18:00"><span>Viernes</span><span>08:30 a 18:00 hs</span></li>
+            <li data-day="6" data-open="08:00" data-close="18:00"><span>Sábado</span><span>08:00 a 18:00 hs</span></li>
+            <li data-day="0" data-open="09:00" data-close="16:00"><span>Domingo</span><span>09:00 a 16:00 hs</span></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-3">
+          <h2 class="footer-title">Ubicación</h2>
+          <address class="footer-address">
+            Vivero Propio, Camino Rural Km 4<br>
+            Provincia de Buenos Aires, Argentina
+          </address>
+          <ul class="footer-contact">
+            <li><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><a href="tel:+541145550180">(011) 4555-0180</a></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg><a href="mailto:contacto@viveropropio.com.ar">contacto@viveropropio.com.ar</a></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg><a href="visit.html#directions">Cómo llegar y estacionamiento</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; Vivero Propio. Cultivado, cosechado y envasado en nuestra tierra.</p>
+        <p>Plantilla adaptada para <a href="#">Vivero Propio</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================ MODAL DE RESERVAS ============================ -->
+  <div class="modal fade" id="book-modal" tabindex="-1" aria-labelledby="book-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <form data-booking novalidate>
+          <div class="modal-header">
+            <div>
+              <p class="eyebrow">Reservá tu lugar</p>
+              <h2 class="modal-title" id="book-title" data-book-title>Actividad de campo</h2>
+            </div>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+          </div>
+          <div class="modal-body" data-book-fields>
+            <div class="field">
+              <label class="form-label" for="book-date">Fecha y horario</label>
+              <select class="form-select" id="book-date" name="date" data-book-dates></select>
+            </div>
+            <div class="ticket-rows">
+              <div class="ticket-row" data-ticket="adult">
+                <label for="book-adults"><span class="ticket-label">Adultos</span><span class="ticket-price" data-ticket-price>$0</span></label>
+                <div class="stepper">
+                  <button type="button" class="stepper-btn" data-step="-1" aria-label="Un adulto menos"><svg class="ico" aria-hidden="true"><use href="#i-minus"/></svg></button>
+                  <input type="number" id="book-adults" name="adults" value="2" min="0" max="12" inputmode="numeric">
+                  <button type="button" class="stepper-btn" data-step="1" aria-label="Un adulto más"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></button>
+                </div>
+              </div>
+              <div class="ticket-row" data-ticket="child">
+                <label for="book-children"><span class="ticket-label">Menores (3 a 15 años)</span><span class="ticket-price" data-ticket-price>$0</span></label>
+                <div class="stepper">
+                  <button type="button" class="stepper-btn" data-step="-1" aria-label="Un menor menos"><svg class="ico" aria-hidden="true"><use href="#i-minus"/></svg></button>
+                  <input type="number" id="book-children" name="children" value="0" min="0" max="12" inputmode="numeric">
+                  <button type="button" class="stepper-btn" data-step="1" aria-label="Un menor más"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></button>
+                </div>
+              </div>
+            </div>
+            <span class="field-error" data-ticket-error>Seleccioná al menos un cupo.</span>
+            <div class="field">
+              <label class="form-label" for="book-name">Nombre y apellido para la reserva</label>
+              <input class="form-control" type="text" id="book-name" name="name" autocomplete="name" data-required aria-describedby="book-name-err">
+              <span class="field-error" id="book-name-err">Ingresá un nombre para la reserva.</span>
+            </div>
+            <div class="field">
+              <label class="form-label" for="book-email">Correo electrónico</label>
+              <input class="form-control" type="email" id="book-email" name="email" autocomplete="email" data-required data-type="email" aria-describedby="book-email-err">
+              <span class="field-error" id="book-email-err">Ingresá un correo electrónico válido.</span>
+            </div>
+          </div>
+          <div class="form-success modal-success" role="status" data-success hidden></div>
+          <div class="modal-footer" data-book-foot>
+            <p class="book-total">Total <strong data-book-total>$0</strong></p>
+            <button type="submit" class="btn btn-green">Confirmar reserva</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/vendor/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
